@@ -21,15 +21,16 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
     header {
-      background: var(--primary); color: #fff; padding: 14px 16px;
+      background: var(--primary); color: #fff; padding: 11px 12px;
       position: sticky; top: 0; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
-    header h1 { font-size: 1.08rem; font-weight: 700; }
+    header h1 { font-size: 1rem; font-weight: 700; white-space: nowrap; }
+    .hdr-btns { display: flex; gap: 5px; }
     header button {
       background: rgba(255,255,255,0.2); border: none; color: #fff;
-      padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
+      padding: 6px 8px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; font-weight: 600;
     }
     .container { padding: 12px; max-width: 600px; margin: auto; }
     .page { display: none; }
@@ -43,11 +44,12 @@
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .stat-box {
       background: var(--card); border-radius: 10px; padding: 12px;
-      border-left: 4px solid var(--primary); border: 1px solid var(--border);
+      border: 1px solid var(--border);
     }
     .stat-box.green { border-left: 4px solid var(--success); }
     .stat-box.red { border-left: 4px solid var(--danger); }
     .stat-box.blue { border-left: 4px solid #2563eb; }
+    .stat-box.teal { border-left: 4px solid var(--primary); }
     .stat-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
     .stat-val { font-size: 1.15rem; font-weight: 700; }
     label { display: block; font-size: 0.8rem; color: var(--muted); margin: 8px 0 3px; font-weight: 600; }
@@ -59,7 +61,7 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
       width: 100%; padding: 10px; border: none; border-radius: 8px;
-      font-size: 0.92rem; font-weight: 600; cursor: pointer; margin-top: 10px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 8px;
       display: inline-flex; justify-content: center; align-items: center; gap: 6px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -68,18 +70,19 @@
     .btn-warning { background: var(--warning); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-outline { background: #e2e8f0; color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 0.76rem; width: auto; margin-top: 0; }
+    .btn-sm { padding: 6px 9px; font-size: 0.74rem; width: auto; margin-top: 0; }
     .item-card {
       border: 1px solid var(--border); border-radius: 10px; padding: 11px;
       margin-bottom: 10px; background: #f8fafc;
     }
-    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
     .badge {
-      font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; font-weight: 600; white-space: nowrap;
+      font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; font-weight: 600; white-space: nowrap;
     }
     .badge-red { background: #fee2e2; color: var(--danger); }
     .badge-green { background: #dcfce7; color: var(--success); }
     .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
     .meta { font-size: 0.82rem; color: #334155; line-height: 1.45; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .shop-list-item {
@@ -87,7 +90,39 @@
       padding: 12px; border: 1px solid var(--border); border-radius: 10px;
       margin-bottom: 8px; background: #fff; cursor: pointer;
     }
-    .shop-list-item:active { background: #f1f5f9; }
+    .tab-switch { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-switch button {
+      flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer; color: var(--muted);
+    }
+    .tab-switch button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 999; display: flex; justify-content: center; align-items: center; padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 380px;
+      text-align: center; max-height: 92vh; overflow-y: auto;
+    }
+    .qr-img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); margin: 10px 0; }
+    .biz-card {
+      background: linear-gradient(135deg, #0f766e 0%, #0d5e58 100%);
+      color: #fff; border-radius: 12px; padding: 18px 16px; text-align: left;
+      margin: 10px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .biz-card h3 { font-size: 1.25rem; margin-bottom: 2px; }
+    .biz-card .sub { font-size: 0.8rem; opacity: 0.9; margin-bottom: 12px; }
+    .biz-card p { font-size: 0.85rem; margin: 5px 0; line-height: 1.4; }
+    .bill-box {
+      border: 2px solid var(--primary); border-radius: 10px; padding: 14px;
+      text-align: left; background: #fff; margin: 10px 0;
+    }
+    .bill-header { text-align: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 10px; }
+    .bill-header h3 { color: var(--primary-dark); font-size: 1.15rem; }
+    .bill-row { display: flex; justify-content: space-between; font-size: 0.84rem; margin: 5px 0; }
+    .bill-total { border-top: 1px dashed #cbd5e1; margin-top: 8px; padding-top: 8px; font-weight: 700; font-size: 0.92rem; }
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
       border-top: 1px solid var(--border); display: flex; justify-content: space-around;
@@ -108,7 +143,11 @@
 
 <header>
   <h1>⚡ Friends Electronic</h1>
-  <button onclick="exportBackup()">☁️ Backup</button>
+  <div class="hdr-btns">
+    <button onclick="openCardModal()">💳 Card</button>
+    <button onclick="openQRModal()">📱 QR</button>
+    <button onclick="exportBackup()">☁️</button>
+  </div>
 </header>
 
 <div class="container">
@@ -126,18 +165,19 @@
           <div class="stat-val" id="stat-income">Rs. 0</div>
         </div>
         <div class="stat-box red">
-          <div class="stat-label">Parts Expense</div>
+          <div class="stat-label">Total Expenses</div>
           <div class="stat-val" id="stat-expense">Rs. 0</div>
         </div>
         <div class="stat-box blue">
           <div class="stat-label">Net Profit</div>
           <div class="stat-val" id="stat-profit">Rs. 0</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box teal">
           <div class="stat-label">Customer Balance</div>
           <div class="stat-val" id="stat-pending">Rs. 0</div>
         </div>
       </div>
+      <button class="btn btn-wa btn-sm" style="width:100%;" onclick="shareMonthlySummary()">📤 Share Monthly Summary on WhatsApp</button>
     </div>
 
     <!-- Quick Earning -->
@@ -186,7 +226,7 @@
           <input type="date" id="c-date" />
         </div>
         <div>
-          <label>Customer Name (Optional)</label>
+          <label>Customer Name</label>
           <input type="text" id="c-name" placeholder="e.g. Kashif" />
         </div>
       </div>
@@ -196,7 +236,7 @@
           <input type="tel" id="c-phone" placeholder="03001234567" />
         </div>
         <div>
-          <label>Item (Optional)</label>
+          <label>Item</label>
           <input type="text" id="c-item" list="item-list" placeholder="LED TV / Charger" />
           <datalist id="item-list">
             <option value="LED TV"></option>
@@ -210,6 +250,25 @@
       </div>
       <label>Fault Details (Optional)</label>
       <input type="text" id="c-fault" placeholder="e.g. Power supply dead / Backlight" />
+      <div class="row-2">
+        <div>
+          <label>Status</label>
+          <select id="c-status">
+            <option value="Pending">⏳ Pending</option>
+            <option value="Ready">✅ Ready</option>
+            <option value="Delivered">📦 Delivered</option>
+          </select>
+        </div>
+        <div>
+          <label>Warranty</label>
+          <select id="c-warranty">
+            <option value="0">No Warranty</option>
+            <option value="15">15 Days</option>
+            <option value="30">1 Month (30 Days)</option>
+            <option value="90">3 Months (90 Days)</option>
+          </select>
+        </div>
+      </div>
       <div class="row-2">
         <div>
           <label>Total Bill (Rs.)</label>
@@ -228,44 +287,80 @@
 
     <div class="card">
       <h2>Customer Records</h2>
-      <input type="text" class="search-box" id="c-search" placeholder="🔍 Search by name, phone or item..." oninput="renderCustomers()" />
+      <input type="text" class="search-box" id="c-search" placeholder="🔍 Search by name, phone, item or status..." oninput="renderCustomers()" />
       <div id="customer-list"></div>
     </div>
   </div>
 
-  <!-- PAGE 3: SPARE PARTS EXPENSE -->
+  <!-- PAGE 3: SPARE PARTS & OTHER EXPENSES -->
   <div id="page-parts" class="page">
-    <div class="card">
-      <h2>🔧 Add Spare Part Expense</h2>
-      <div class="row-2">
-        <div>
-          <label>Date</label>
-          <input type="date" id="p-date" />
-        </div>
-        <div>
-          <label>Price (Rs. - Optional)</label>
-          <input type="number" id="p-price" placeholder="e.g. 600" />
-        </div>
-      </div>
-      <label>Part Name & Detail</label>
-      <input type="text" id="p-name" placeholder="e.g. 2x TDA7388 Audio IC" />
-      <button class="btn btn-danger" onclick="addPart()">+ Save Expense</button>
+    <div class="tab-switch">
+      <button id="tab-parts-btn" class="active" onclick="switchExpenseTab('parts')">🔧 Spare Parts</button>
+      <button id="tab-other-btn" onclick="switchExpenseTab('other')">☕ Other Expenses</button>
     </div>
 
-    <div class="card">
-      <h2>Spare Parts History</h2>
-      <div id="parts-list"></div>
+    <div id="sub-parts">
+      <div class="card">
+        <h2>🔧 Add Spare Part Expense</h2>
+        <div class="row-2">
+          <div>
+            <label>Date</label>
+            <input type="date" id="p-date" />
+          </div>
+          <div>
+            <label>Price (Rs.)</label>
+            <input type="number" id="p-price" placeholder="e.g. 600" />
+          </div>
+        </div>
+        <label>Part Name & Detail</label>
+        <input type="text" id="p-name" placeholder="e.g. 2x TDA7388 Audio IC" />
+        <button class="btn btn-danger" onclick="addPart()">+ Save Part Expense</button>
+      </div>
+      <div class="card">
+        <h2>Spare Parts History</h2>
+        <div id="parts-list"></div>
+      </div>
+    </div>
+
+    <div id="sub-other" class="hidden">
+      <div class="card">
+        <h2>☕ Add Shop / Other Expense</h2>
+        <div class="row-2">
+          <div>
+            <label>Date</label>
+            <input type="date" id="o-date" />
+          </div>
+          <div>
+            <label>Amount (Rs.)</label>
+            <input type="number" id="o-price" placeholder="e.g. 150" />
+          </div>
+        </div>
+        <label>Expense Detail (Tea, Cleaning, Tools, etc.)</label>
+        <input type="text" id="o-name" list="other-exp-list" placeholder="e.g. Tea / Cleaning / Soldering Wire" />
+        <datalist id="other-exp-list">
+          <option value="Tea / Refreshment"></option>
+          <option value="Cleaning"></option>
+          <option value="Tool / Equipment"></option>
+          <option value="Electricity Bill"></option>
+          <option value="Shop Rent"></option>
+        </datalist>
+        <button class="btn btn-warning" onclick="addOtherExp()">+ Save Other Expense</button>
+      </div>
+      <div class="card">
+        <h2>Other Expenses History</h2>
+        <div id="other-list"></div>
+      </div>
     </div>
   </div>
 
-  <!-- PAGE 4: SHOPS LEDGER (TWO-WAY) -->
+  <!-- PAGE 4: SHOPS LEDGER -->
   <div id="page-shops" class="page">
     <div id="shops-list-view">
       <div class="card">
         <h2>➕ Add New Shop</h2>
         <div class="row-2">
           <div>
-            <label>Shop Name (Title)</label>
+            <label>Shop Name</label>
             <input type="text" id="s-new-name" placeholder="e.g. Kashmir Mobile" />
           </div>
           <div>
@@ -275,7 +370,6 @@
         </div>
         <button class="btn btn-primary" onclick="addShop()">+ Create Shop</button>
       </div>
-
       <div class="card">
         <h2>Your Shops (Ledger List)</h2>
         <div id="shops-list"></div>
@@ -290,11 +384,14 @@
           <span id="sd-badge" class="badge badge-green">Rs. 0</span>
         </div>
         <div class="meta" id="sd-summary" style="margin:6px 0 10px;"></div>
-        <button class="btn btn-wa" onclick="sendShopWhatsApp()">💬 Send Statement on WhatsApp</button>
+        <div class="row-2">
+          <button class="btn btn-wa btn-sm" style="width:100%;" onclick="sendShopWhatsApp()">💬 Send Statement</button>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="sendShopReminder()">🔔 Payment Reminder</button>
+        </div>
       </div>
 
       <div class="card">
-        <h2>New Entry (Quick Save Allowed)</h2>
+        <h2>New Entry</h2>
         <div class="row-2">
           <div>
             <label>Date</label>
@@ -310,7 +407,7 @@
             </select>
           </div>
         </div>
-        <label>Detail (e.g. Charger, LCD Repair)</label>
+        <label>Detail</label>
         <input type="text" id="sd-detail" placeholder="Only detail is required, rate can be added later" />
         <label>Amount (Rs. - Optional)</label>
         <input type="number" id="sd-amount" placeholder="Leave blank to add later" />
@@ -329,40 +426,92 @@
 
 </div>
 
+<!-- BUSINESS CARD MODAL -->
+<div id="card-modal" class="modal-bg hidden" onclick="if(event.target===this) closeCardModal()">
+  <div class="modal-card">
+    <h2 style="color:var(--primary-dark);">Digital Business Card</h2>
+    <div class="biz-card">
+      <h3>⚡ Friends Electronic</h3>
+      <div class="sub">TV, LED, Power Supply & Electronics Repair</div>
+      <p>📞 0340-1510236</p>
+      <p>📞 0343-5589417</p>
+      <p>📍 Mirpur Road, Main Bazaar, Gulpur</p>
+    </div>
+    <button class="btn btn-wa" onclick="shareBusinessCardWA()">💬 Send Card & Location on WhatsApp</button>
+    <button class="btn btn-primary" onclick="downloadVCard()">📥 Download Contact (.vcf)</button>
+    <a class="btn btn-outline" href="https://maps.app.goo.gl/tgymgfTZqq93PdZ2A" target="_blank" style="text-decoration:none;">🗺️ Open Shop Location</a>
+    <button class="btn btn-outline" onclick="closeCardModal()">Close</button>
+  </div>
+</div>
+
+<!-- EASYPAISA QR MODAL -->
+<div id="qr-modal" class="modal-bg hidden" onclick="if(event.target===this) closeQRModal()">
+  <div class="modal-card">
+    <h2 style="color:var(--primary-dark); margin-bottom:4px;">📱 EasyPaisa Payment QR</h2>
+    <p class="meta">0343-5589417 | Ask customer to scan & pay</p>
+    <img id="qr-preview" class="qr-img hidden" alt="EasyPaisa QR Code" />
+    <div id="qr-empty" class="meta" style="padding:24px 10px; border:2px dashed var(--border); border-radius:10px; margin:10px 0;">
+      No QR code uploaded yet.<br/>Tap below to select your EasyPaisa QR screenshot.
+    </div>
+    <label class="btn btn-success" style="margin-top:6px;">
+      📤 Upload / Change QR Image
+      <input type="file" accept="image/*" style="display:none;" onchange="uploadQR(event)" />
+    </label>
+    <button class="btn btn-wa" onclick="shareEasyPaisaWA()">💬 Send Number on WhatsApp</button>
+    <button class="btn btn-outline" onclick="closeQRModal()">Close</button>
+  </div>
+</div>
+
+<!-- BILL & WARRANTY CARD MODAL -->
+<div id="bill-modal" class="modal-bg hidden" onclick="if(event.target===this) closeBillModal()">
+  <div class="modal-card">
+    <div class="bill-box" id="bill-content"></div>
+    <button class="btn btn-wa" onclick="sendBillWA()">💬 Send Bill & Warranty on WhatsApp</button>
+    <button class="btn btn-primary" onclick="downloadBillImage()">🖼️ Download as Image (PNG)</button>
+    <button class="btn btn-outline" onclick="closeBillModal()">Close</button>
+  </div>
+</div>
+
 <!-- BOTTOM NAVIGATION -->
 <nav>
   <button class="active" onclick="showPage('dashboard', this)"><span>🏠</span>Home</button>
   <button onclick="showPage('customers', this)"><span>🛠️</span>Repairs</button>
-  <button onclick="showPage('parts', this)"><span>🔧</span>Parts</button>
+  <button onclick="showPage('parts', this)"><span>🔧</span>Expenses</button>
   <button onclick="showPage('shops', this)"><span>🏪</span>Shops</button>
 </nav>
 
 <script>
-  const DB_KEY = 'sam_repair_shop_db_v1';
-  let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
-    quick: [],
-    customers: [],
-    parts: [],
-    shops: []
+  const SHOP_INFO = {
+    name: 'Friends Electronic',
+    phone1: '0340-1510236',
+    phone2: '0343-5589417',
+    easypaisa: '0343-5589417',
+    address: 'Mirpur Road, Main Bazaar, Gulpur',
+    mapUrl: 'https://maps.app.goo.gl/tgymgfTZqq93PdZ2A'
   };
+
+  const DB_KEY = 'sam_repair_shop_db_v1';
+  const QR_KEY = 'friends_electronic_qr_img';
+  let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
+    quick: [], customers: [], parts: [], otherExpenses: [], shops: []
+  };
+  if (!db.otherExpenses) db.otherExpenses = [];
   let activeShopId = null;
+  let activeBillCustomer = null;
 
-  function saveDB() {
-    localStorage.setItem(DB_KEY, JSON.stringify(db));
-  }
-
-  function today() {
-    return new Date().toISOString().split('T')[0];
-  }
-  function thisMonth() {
-    return today().slice(0, 7);
-  }
+  function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+  function today() { return new Date().toISOString().split('T')[0]; }
+  function thisMonth() { return today().slice(0, 7); }
   function fmtPhone(p) {
     let clean = (p || '').replace(/\D/g, '');
     if (clean.startsWith('03')) clean = '92' + clean.slice(1);
     return clean;
   }
-
+  function addDays(dateStr, days) {
+    const d = new Date(dateStr);
+    d.setDate(d.getDate() + Number(days));
+    return d.toISOString().split('T')[0];
+  }
   function openWhatsAppPrompt(defaultPhone, message) {
     const input = prompt('Enter WhatsApp number (leave blank to pick contact in WhatsApp):', defaultPhone || '');
     if (input === null) return;
@@ -373,14 +522,161 @@
     window.open(url, '_blank');
   }
 
-  function initDates() {
-    document.getElementById('dash-month').value = thisMonth();
-    ['q-date', 'c-date', 'p-date', 'sd-date'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = today();
-    });
+  // ===== BUSINESS CARD =====
+  function openCardModal() { document.getElementById('card-modal').classList.remove('hidden'); }
+  function closeCardModal() { document.getElementById('card-modal').classList.add('hidden'); }
+  function shareBusinessCardWA() {
+    const msg = `*⚡ ${SHOP_INFO.name}*\nTV, LED, Power Supply & Electronics Repair\n\n📞 ${SHOP_INFO.phone1}\n📞 ${SHOP_INFO.phone2}\n📍 ${SHOP_INFO.address}\n🗺️ Location: ${SHOP_INFO.mapUrl}`;
+    openWhatsAppPrompt('', msg);
+  }
+  function downloadVCard() {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Friends Electronic',
+      'ORG:Friends Electronic',
+      'TEL;TYPE=CELL:+923401510236',
+      'TEL;TYPE=WORK:+923435589417',
+      'ADR;TYPE=WORK:;;Mirpur Road, Main Bazaar, Gulpur;;;',
+      'URL:' + SHOP_INFO.mapUrl,
+      'END:VCARD'
+    ].join('\n');
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Friends-Electronic.vcf';
+    a.click();
   }
 
+  // ===== QR MODAL =====
+  function openQRModal() {
+    const saved = localStorage.getItem(QR_KEY);
+    const img = document.getElementById('qr-preview');
+    const empty = document.getElementById('qr-empty');
+    if (saved) {
+      img.src = saved; img.classList.remove('hidden'); empty.classList.add('hidden');
+    } else {
+      img.classList.add('hidden'); empty.classList.remove('hidden');
+    }
+    document.getElementById('qr-modal').classList.remove('hidden');
+  }
+  function closeQRModal() { document.getElementById('qr-modal').classList.add('hidden'); }
+  function uploadQR(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try { localStorage.setItem(QR_KEY, e.target.result); openQRModal(); }
+      catch { alert('Image is too large. Please use a smaller screenshot.'); }
+    };
+    reader.readAsDataURL(file);
+  }
+  function shareEasyPaisaWA() {
+    const msg = `Assalam-o-Alaikum,\nYou can send your payment via EasyPaisa:\n\n• Account: *${SHOP_INFO.easypaisa}*\n\nThank you!\n*Friends Electronic*`;
+    openWhatsAppPrompt('', msg);
+  }
+
+  // ===== BILL & WARRANTY CARD MODAL =====
+  function openBillModal(id) {
+    const c = db.customers.find(x => x.id === id);
+    if (!c) return;
+    activeBillCustomer = c;
+    const rem = Math.max(0, Number(c.total) - Number(c.paid));
+    const wDays = Number(c.warranty || 0);
+    const wText = wDays > 0 ? `${wDays} Days (Valid till ${addDays(c.date, wDays)})` : 'No Warranty';
+    document.getElementById('bill-content').innerHTML = `
+      <div class="bill-header">
+        <h3>⚡ Friends Electronic</h3>
+        <div class="meta">${SHOP_INFO.address}</div>
+        <div class="meta">📞 ${SHOP_INFO.phone1} | ${SHOP_INFO.phone2}</div>
+        <div style="font-weight:700; font-size:0.85rem; margin-top:4px; color:var(--primary);">OFFICIAL RECEIPT & WARRANTY</div>
+      </div>
+      <div class="bill-row"><span>Date:</span><strong>${c.date}</strong></div>
+      <div class="bill-row"><span>Customer:</span><strong>${c.name}</strong></div>
+      <div class="bill-row"><span>Item:</span><strong>${c.item}</strong></div>
+      <div class="bill-row"><span>Fault:</span><span>${c.fault || '-'}</span></div>
+      <div class="bill-row"><span>Status:</span><strong>${c.status || 'Pending'}</strong></div>
+      <div class="bill-row"><span>Warranty:</span><strong style="color:var(--success);">${wText}</strong></div>
+      <div class="bill-total">
+        <div class="bill-row"><span>Total Bill:</span><span>Rs. ${c.total}</span></div>
+        <div class="bill-row"><span>Paid:</span><span>Rs. ${c.paid}</span></div>
+        <div class="bill-row" style="color:${rem>0?'var(--danger)':'var(--success)'};"><span>Balance:</span><span>Rs. ${rem}</span></div>
+      </div>
+      <div class="meta" style="text-align:center; margin-top:10px; font-size:0.74rem;">Thank you for choosing Friends Electronic!</div>
+    `;
+    document.getElementById('bill-modal').classList.remove('hidden');
+  }
+  function closeBillModal() { document.getElementById('bill-modal').classList.add('hidden'); }
+  function sendBillWA() {
+    if (!activeBillCustomer) return;
+    const c = activeBillCustomer;
+    const rem = Math.max(0, Number(c.total) - Number(c.paid));
+    const wDays = Number(c.warranty || 0);
+    const wText = wDays > 0 ? `${wDays} Days (Till ${addDays(c.date, wDays)})` : 'No Warranty';
+    const msg = `Assalam-o-Alaikum *${c.name}*,\n*OFFICIAL RECEIPT & WARRANTY CARD*\n\n• Date: ${c.date}\n• Item: ${c.item}\n• Fault: ${c.fault || '-'}\n• Status: ${c.status || 'Pending'}\n• Warranty: *${wText}*\n• Total Bill: Rs. ${c.total}\n• Paid: Rs. ${c.paid}\n• *Remaining Balance: Rs. ${rem}*\n\n📍 ${SHOP_INFO.address}\n📞 ${SHOP_INFO.phone1}\n*Friends Electronic*`;
+    openWhatsAppPrompt(c.phone, msg);
+  }
+  function sendCustomerReminder(id) {
+    const c = db.customers.find(x => x.id === id);
+    if (!c) return;
+    const rem = Math.max(0, Number(c.total) - Number(c.paid));
+    if (rem <= 0) return alert('No pending balance for this customer.');
+    const msg = `Assalam-o-Alaikum ${c.name},\nHope you are doing well. This is a polite reminder regarding your remaining balance of *Rs. ${rem}* for *${c.item}* at *Friends Electronic*.\n\nKindly clear it at your earliest convenience. You can also send via EasyPaisa: *${SHOP_INFO.easypaisa}*\n\nThank you!\n*Friends Electronic*`;
+    openWhatsAppPrompt(c.phone, msg);
+  }
+  function downloadBillImage() {
+    if (!activeBillCustomer) return;
+    const c = activeBillCustomer;
+    const rem = Math.max(0, Number(c.total) - Number(c.paid));
+    const wDays = Number(c.warranty || 0);
+    const wText = wDays > 0 ? `${wDays} Days (Till ${addDays(c.date, wDays)})` : 'No Warranty';
+    const canvas = document.createElement('canvas');
+    canvas.width = 600; canvas.height = 560;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 600, 560);
+    ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 8; ctx.strokeRect(12, 12, 576, 536);
+    ctx.fillStyle = '#0f766e'; ctx.fillRect(16, 16, 568, 105);
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+    ctx.font = 'bold 30px sans-serif'; ctx.fillText('Friends Electronic', 300, 58);
+    ctx.font = '16px sans-serif'; ctx.fillText(SHOP_INFO.address, 300, 84);
+    ctx.fillText(`${SHOP_INFO.phone1}  |  ${SHOP_INFO.phone2}`, 300, 108);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('OFFICIAL RECEIPT & WARRANTY CARD', 300, 160);
+    ctx.textAlign = 'left'; ctx.font = '18px sans-serif';
+    let y = 210;
+    const rows = [
+      ['Date:', c.date],
+      ['Customer:', c.name],
+      ['Item:', c.item],
+      ['Fault:', c.fault || '-'],
+      ['Status:', c.status || 'Pending'],
+      ['Warranty:', wText],
+      ['Total Bill:', 'Rs. ' + c.total],
+      ['Paid:', 'Rs. ' + c.paid],
+      ['Remaining Balance:', 'Rs. ' + rem]
+    ];
+    rows.forEach(([k, v], i) => {
+      ctx.fillStyle = '#475569'; ctx.fillText(k, 50, y);
+      ctx.fillStyle = i === 8 ? (rem > 0 ? '#dc2626' : '#16a34a') : '#0f172a';
+      ctx.font = i >= 6 ? 'bold 19px sans-serif' : '18px sans-serif';
+      ctx.textAlign = 'right'; ctx.fillText(v, 550, y);
+      ctx.textAlign = 'left'; ctx.font = '18px sans-serif';
+      y += 34;
+    });
+    ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '15px sans-serif';
+    ctx.fillText('Thank you for choosing Friends Electronic!', 300, 530);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `Friends-Electronic-Bill-${c.name}.png`;
+    a.click();
+  }
+
+  function initDates() {
+    document.getElementById('dash-month').value = thisMonth();
+    ['q-date', 'c-date', 'p-date', 'o-date', 'sd-date'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = today();
+    });
+  }
   function showPage(name, btn) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + name).classList.add('active');
@@ -388,84 +684,72 @@
     if (btn) btn.classList.add('active');
     if (name === 'dashboard') renderDashboard();
     if (name === 'customers') renderCustomers();
-    if (name === 'parts') renderParts();
+    if (name === 'parts') { renderParts(); renderOtherExp(); }
     if (name === 'shops') renderShops();
   }
+  function switchExpenseTab(tab) {
+    const isParts = tab === 'parts';
+    document.getElementById('sub-parts').classList.toggle('hidden', !isParts);
+    document.getElementById('sub-other').classList.toggle('hidden', isParts);
+    document.getElementById('tab-parts-btn').classList.toggle('active', isParts);
+    document.getElementById('tab-other-btn').classList.toggle('active', !isParts);
+  }
 
-  // ===== DASHBOARD & QUICK EARNING =====
+  // ===== DASHBOARD =====
   function addQuick() {
     const date = document.getElementById('q-date').value || today();
     const amount = Number(document.getElementById('q-amount').value) || 0;
     const note = document.getElementById('q-note').value.trim() || 'Quick Job';
-    if (!amount && !document.getElementById('q-note').value.trim()) {
-      return alert('Please enter an amount or note.');
-    }
+    if (!amount && !document.getElementById('q-note').value.trim()) return alert('Please enter an amount or note.');
     db.quick.unshift({ id: Date.now(), date, amount, note });
-    saveDB();
-    document.getElementById('q-amount').value = '';
-    document.getElementById('q-note').value = '';
-    renderDashboard();
+    saveDB(); document.getElementById('q-amount').value = ''; document.getElementById('q-note').value = ''; renderDashboard();
   }
-
   function editQuick(id) {
-    const x = db.quick.find(i => i.id === id);
-    if (!x) return;
-    const newNote = prompt('Edit Note:', x.note);
-    if (newNote === null) return;
-    const newAmt = prompt('Edit Amount (Rs.):', x.amount);
-    if (newAmt === null) return;
-    x.note = newNote.trim() || x.note;
-    x.amount = Number(newAmt) || 0;
-    saveDB();
-    renderDashboard();
+    const x = db.quick.find(i => i.id === id); if (!x) return;
+    const n = prompt('Edit Note:', x.note); if (n === null) return;
+    const a = prompt('Edit Amount (Rs.):', x.amount); if (a === null) return;
+    x.note = n.trim() || x.note; x.amount = Number(a) || 0; saveDB(); renderDashboard();
   }
-
   function delQuick(id) {
     if (!confirm('Delete this entry?')) return;
-    db.quick = db.quick.filter(x => x.id !== id);
-    saveDB();
-    renderDashboard();
+    db.quick = db.quick.filter(x => x.id !== id); saveDB(); renderDashboard();
   }
-
-  function renderDashboard() {
-    const m = document.getElementById('dash-month').value || thisMonth();
+  function getMonthlyStats(m) {
     const qSum = db.quick.filter(x => x.date.startsWith(m)).reduce((s, x) => s + Number(x.amount), 0);
     const cPaid = db.customers.filter(x => x.date.startsWith(m)).reduce((s, x) => s + Number(x.paid), 0);
     const cPend = db.customers.reduce((s, x) => s + Math.max(0, Number(x.total) - Number(x.paid)), 0);
     const pSum = db.parts.filter(x => x.date.startsWith(m)).reduce((s, x) => s + Number(x.price), 0);
-
+    const oSum = (db.otherExpenses || []).filter(x => x.date.startsWith(m)).reduce((s, x) => s + Number(x.price), 0);
     let sWork = 0;
-    db.shops.forEach(shop => {
-      (shop.entries || []).forEach(e => {
-        if (e.date.startsWith(m) && e.type === 'work') {
-          sWork += Number(e.amount);
-        }
-      });
-    });
-
+    db.shops.forEach(sh => (sh.entries || []).forEach(e => { if (e.date.startsWith(m) && e.type === 'work') sWork += Number(e.amount); }));
     const totalIncome = qSum + cPaid + sWork;
-    const profit = totalIncome - pSum;
-
-    document.getElementById('stat-income').textContent = 'Rs. ' + totalIncome.toLocaleString();
-    document.getElementById('stat-expense').textContent = 'Rs. ' + pSum.toLocaleString();
-    document.getElementById('stat-profit').textContent = 'Rs. ' + profit.toLocaleString();
-    document.getElementById('stat-pending').textContent = 'Rs. ' + cPend.toLocaleString();
-
+    const totalExpense = pSum + oSum;
+    return { totalIncome, pSum, oSum, totalExpense, profit: totalIncome - totalExpense, cPend };
+  }
+  function renderDashboard() {
+    const m = document.getElementById('dash-month').value || thisMonth();
+    const st = getMonthlyStats(m);
+    document.getElementById('stat-income').textContent = 'Rs. ' + st.totalIncome.toLocaleString();
+    document.getElementById('stat-expense').textContent = 'Rs. ' + st.totalExpense.toLocaleString();
+    document.getElementById('stat-profit').textContent = 'Rs. ' + st.profit.toLocaleString();
+    document.getElementById('stat-pending').textContent = 'Rs. ' + st.cPend.toLocaleString();
     const list = document.getElementById('quick-list');
     const items = db.quick.slice(0, 10);
     list.innerHTML = items.length ? items.map(x => `
       <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-weight:600; font-size:0.9rem;">${x.note}</div>
-          <div class="meta">${x.date}</div>
-        </div>
+        <div><div style="font-weight:600; font-size:0.9rem;">${x.note}</div><div class="meta">${x.date}</div></div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span style="color:var(--success); font-weight:700;">Rs. ${x.amount}</span>
           <button class="btn btn-warning btn-sm" onclick="editQuick(${x.id})">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="delQuick(${x.id})">✕</button>
         </div>
-      </div>
-    `).join('') : '<div class="meta">No quick earnings yet.</div>';
+      </div>`).join('') : '<div class="meta">No quick earnings yet.</div>';
+  }
+  function shareMonthlySummary() {
+    const m = document.getElementById('dash-month').value || thisMonth();
+    const st = getMonthlyStats(m);
+    const msg = `*⚡ Friends Electronic — Monthly Report (${m})*\n\n• Total Income: Rs. ${st.totalIncome}\n• Spare Parts Expense: Rs. ${st.pSum}\n• Other Shop Expenses: Rs. ${st.oSum}\n• *Net Profit: Rs. ${st.profit}*\n• Customer Pending Balance: Rs. ${st.cPend}`;
+    openWhatsAppPrompt('', msg);
   }
 
   // ===== CUSTOMERS =====
@@ -474,332 +758,259 @@
     const p = Number(document.getElementById('c-paid').value) || 0;
     document.getElementById('c-bal-preview').textContent = 'Rs. ' + Math.max(0, t - p);
   }
-
   function addCustomer() {
     const date = document.getElementById('c-date').value || today();
     const name = document.getElementById('c-name').value.trim() || 'Customer';
     const phone = document.getElementById('c-phone').value.trim();
     const item = document.getElementById('c-item').value.trim() || 'Item';
     const fault = document.getElementById('c-fault').value.trim();
+    const status = document.getElementById('c-status').value;
+    const warranty = Number(document.getElementById('c-warranty').value) || 0;
     const total = Number(document.getElementById('c-total').value) || 0;
     const paid = Number(document.getElementById('c-paid').value) || 0;
-    if (name === 'Customer' && item === 'Item' && !fault && !total) {
-      return alert('Please enter at least a name, item, or detail.');
-    }
-    db.customers.unshift({ id: Date.now(), date, name, phone, item, fault, total, paid });
+    if (name === 'Customer' && item === 'Item' && !fault && !total) return alert('Please enter at least a name, item, or detail.');
+    db.customers.unshift({ id: Date.now(), date, name, phone, item, fault, status, warranty, total, paid });
     saveDB();
     ['c-name','c-phone','c-item','c-fault','c-total','c-paid'].forEach(id => document.getElementById(id).value = '');
-    calcBal();
-    renderCustomers();
+    calcBal(); renderCustomers();
   }
-
   function editCustomer(id) {
-    const c = db.customers.find(x => x.id === id);
-    if (!c) return;
-    const newItem = prompt('Edit Item:', c.item);
-    if (newItem === null) return;
-    const newFault = prompt('Edit Fault Details:', c.fault || '');
-    if (newFault === null) return;
-    const newTotal = prompt('Edit Total Bill (Rs.):', c.total);
-    if (newTotal === null) return;
-    const newPaid = prompt('Edit Paid Amount (Rs.):', c.paid);
-    if (newPaid === null) return;
-    c.item = newItem.trim() || c.item;
-    c.fault = newFault.trim();
-    c.total = Number(newTotal) || 0;
-    c.paid = Number(newPaid) || 0;
-    saveDB();
-    renderCustomers();
+    const c = db.customers.find(x => x.id === id); if (!c) return;
+    const newStatus = prompt('Edit Status (Pending / Ready / Delivered):', c.status || 'Pending'); if (newStatus === null) return;
+    const newTotal = prompt('Edit Total Bill (Rs.):', c.total); if (newTotal === null) return;
+    const newPaid = prompt('Edit Paid Amount (Rs.):', c.paid); if (newPaid === null) return;
+    c.status = newStatus.trim() || 'Pending'; c.total = Number(newTotal) || 0; c.paid = Number(newPaid) || 0;
+    saveDB(); renderCustomers();
   }
-
   function markPaidCustomer(id) {
-    const c = db.customers.find(x => x.id === id);
-    if (!c) return;
-    c.paid = c.total;
-    saveDB();
-    renderCustomers();
+    const c = db.customers.find(x => x.id === id); if (!c) return;
+    c.paid = c.total; c.status = 'Delivered'; saveDB(); renderCustomers();
   }
-
   function delCustomer(id) {
     if (!confirm('Delete this customer record?')) return;
-    db.customers = db.customers.filter(x => x.id !== id);
-    saveDB();
-    renderCustomers();
+    db.customers = db.customers.filter(x => x.id !== id); saveDB(); renderCustomers();
   }
-
-  function sendCustomerWA(id) {
-    const c = db.customers.find(x => x.id === id);
-    if (!c) return;
-    const rem = Math.max(0, Number(c.total) - Number(c.paid));
-    const msg = `Assalam-o-Alaikum ${c.name},\nHere are your repair details from Friends Electronic:\n• Date: ${c.date}\n• Item: ${c.item}\n• Fault: ${c.fault || '-'}\n• Total Bill: Rs. ${c.total}\n• Paid: Rs. ${c.paid}\n• *Remaining Balance: Rs. ${rem}*\nThank you!`;
-    openWhatsAppPrompt(c.phone, msg);
-  }
-
   function renderCustomers() {
     const q = (document.getElementById('c-search').value || '').toLowerCase();
     const filtered = db.customers.filter(c =>
-      c.name.toLowerCase().includes(q) ||
-      (c.phone || '').includes(q) ||
-      c.item.toLowerCase().includes(q) ||
-      (c.fault || '').toLowerCase().includes(q)
+      c.name.toLowerCase().includes(q) || (c.phone || '').includes(q) ||
+      c.item.toLowerCase().includes(q) || (c.status || '').toLowerCase().includes(q)
     );
     const list = document.getElementById('customer-list');
     list.innerHTML = filtered.length ? filtered.map(c => {
       const rem = Math.max(0, Number(c.total) - Number(c.paid));
-      const badgeText = c.total === 0 ? 'Rate Pending' : rem > 0 ? 'Balance: Rs. ' + rem : 'Paid';
+      const badgeText = c.total === 0 ? 'Rate Pending' : rem > 0 ? 'Bal: Rs. ' + rem : 'Paid';
       const badgeCls = c.total === 0 ? 'badge-amber' : rem > 0 ? 'badge-red' : 'badge-green';
+      const st = c.status || 'Pending';
+      const stCls = st === 'Ready' ? 'badge-blue' : st === 'Delivered' ? 'badge-green' : 'badge-amber';
       return `
         <div class="item-card">
           <div class="item-head">
             <strong>${c.name} (${c.item})</strong>
-            <span class="badge ${badgeCls}">${badgeText}</span>
+            <div style="display:flex; gap:4px;">
+              <span class="badge ${stCls}">${st}</span>
+              <span class="badge ${badgeCls}">${badgeText}</span>
+            </div>
           </div>
           <div class="meta">
-            📅 ${c.date} | 📞 ${c.phone || '-'}<br/>
+            📅 ${c.date} | 📞 ${c.phone || '-'}${c.warranty ? ` | 🛡️ ${c.warranty}d` : ''}<br/>
             🔧 Fault: ${c.fault || '-'}<br/>
             💰 Total: Rs. ${c.total} | Paid: Rs. ${c.paid}
           </div>
           <div class="actions">
-            <button class="btn btn-wa btn-sm" onclick="sendCustomerWA(${c.id})">💬 WhatsApp</button>
+            <button class="btn btn-primary btn-sm" onclick="openBillModal(${c.id})">🧾 Bill / Warranty</button>
+            ${rem > 0 ? `<button class="btn btn-outline btn-sm" onclick="sendCustomerReminder(${c.id})">🔔 Remind</button>` : ''}
             <button class="btn btn-warning btn-sm" onclick="editCustomer(${c.id})">✏️ Edit</button>
             ${rem > 0 ? `<button class="btn btn-success btn-sm" onclick="markPaidCustomer(${c.id})">✓ Paid</button>` : ''}
-            <button class="btn btn-danger btn-sm" onclick="delCustomer(${c.id})">Delete</button>
+            <button class="btn btn-danger btn-sm" onclick="delCustomer(${c.id})">Del</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join('') : '<div class="meta">No customer records found.</div>';
   }
 
-  // ===== SPARE PARTS =====
+  // ===== PARTS & OTHER EXPENSES =====
   function addPart() {
     const date = document.getElementById('p-date').value || today();
     const price = Number(document.getElementById('p-price').value) || 0;
     const name = document.getElementById('p-name').value.trim();
-    if (!name) return alert('Please enter the part name or detail.');
+    if (!name) return alert('Please enter part name.');
     db.parts.unshift({ id: Date.now(), date, name, price });
-    saveDB();
-    document.getElementById('p-name').value = '';
-    document.getElementById('p-price').value = '';
-    renderParts();
+    saveDB(); document.getElementById('p-name').value = ''; document.getElementById('p-price').value = ''; renderParts();
   }
-
   function editPart(id) {
-    const p = db.parts.find(x => x.id === id);
-    if (!p) return;
-    const newName = prompt('Edit Part Detail:', p.name);
-    if (newName === null) return;
-    const newPrice = prompt('Edit Price (Rs.):', p.price);
-    if (newPrice === null) return;
-    p.name = newName.trim() || p.name;
-    p.price = Number(newPrice) || 0;
-    saveDB();
-    renderParts();
+    const p = db.parts.find(x => x.id === id); if (!p) return;
+    const n = prompt('Edit Part:', p.name); if (n === null) return;
+    const pr = prompt('Edit Price (Rs.):', p.price); if (pr === null) return;
+    p.name = n.trim() || p.name; p.price = Number(pr) || 0; saveDB(); renderParts();
   }
-
   function delPart(id) {
-    if (!confirm('Delete this expense?')) return;
-    db.parts = db.parts.filter(x => x.id !== id);
-    saveDB();
-    renderParts();
+    if (!confirm('Delete?')) return;
+    db.parts = db.parts.filter(x => x.id !== id); saveDB(); renderParts();
   }
-
   function renderParts() {
     const list = document.getElementById('parts-list');
     list.innerHTML = db.parts.length ? db.parts.map(p => `
       <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-weight:600;">${p.name}</div>
-          <div class="meta">${p.date} ${p.price === 0 ? '• <span style="color:#b45309;">Rate Pending</span>' : ''}</div>
-        </div>
+        <div><div style="font-weight:600;">${p.name}</div><div class="meta">${p.date}</div></div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span style="color:var(--danger); font-weight:700;">Rs. ${p.price}</span>
           <button class="btn btn-warning btn-sm" onclick="editPart(${p.id})">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="delPart(${p.id})">✕</button>
         </div>
-      </div>
-    `).join('') : '<div class="meta">No spare part expenses added yet.</div>';
+      </div>`).join('') : '<div class="meta">No spare part expenses added yet.</div>';
+  }
+  function addOtherExp() {
+    const date = document.getElementById('o-date').value || today();
+    const price = Number(document.getElementById('o-price').value) || 0;
+    const name = document.getElementById('o-name').value.trim();
+    if (!name) return alert('Please enter expense detail.');
+    db.otherExpenses.unshift({ id: Date.now(), date, name, price });
+    saveDB(); document.getElementById('o-name').value = ''; document.getElementById('o-price').value = ''; renderOtherExp();
+  }
+  function editOtherExp(id) {
+    const o = db.otherExpenses.find(x => x.id === id); if (!o) return;
+    const n = prompt('Edit Detail:', o.name); if (n === null) return;
+    const pr = prompt('Edit Amount (Rs.):', o.price); if (pr === null) return;
+    o.name = n.trim() || o.name; o.price = Number(pr) || 0; saveDB(); renderOtherExp();
+  }
+  function delOtherExp(id) {
+    if (!confirm('Delete?')) return;
+    db.otherExpenses = db.otherExpenses.filter(x => x.id !== id); saveDB(); renderOtherExp();
+  }
+  function renderOtherExp() {
+    const list = document.getElementById('other-list');
+    const items = db.otherExpenses || [];
+    list.innerHTML = items.length ? items.map(o => `
+      <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><div style="font-weight:600;">${o.name}</div><div class="meta">${o.date}</div></div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="color:var(--warning); font-weight:700;">Rs. ${o.price}</span>
+          <button class="btn btn-warning btn-sm" onclick="editOtherExp(${o.id})">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="delOtherExp(${o.id})">✕</button>
+        </div>
+      </div>`).join('') : '<div class="meta">No other shop expenses added yet.</div>';
   }
 
-  // ===== SHOPS (TWO-WAY LEDGER) =====
+  // ===== SHOPS =====
   function addShop() {
     const name = document.getElementById('s-new-name').value.trim();
     const phone = document.getElementById('s-new-phone').value.trim();
-    if (!name) return alert('Please enter the shop name.');
+    if (!name) return alert('Please enter shop name.');
     db.shops.push({ id: Date.now(), name, phone, entries: [] });
-    saveDB();
-    document.getElementById('s-new-name').value = '';
-    document.getElementById('s-new-phone').value = '';
-    renderShops();
+    saveDB(); document.getElementById('s-new-name').value = ''; document.getElementById('s-new-phone').value = ''; renderShops();
   }
-
   function calcShopBalance(shop) {
     let work = 0, buy = 0, cashIn = 0, cashOut = 0;
     (shop.entries || []).forEach(e => {
       const a = Number(e.amount) || 0;
-      if (e.type === 'work') work += a;
-      if (e.type === 'buy') buy += a;
-      if (e.type === 'cash_in') cashIn += a;
-      if (e.type === 'cash_out') cashOut += a;
+      if (e.type === 'work') work += a; if (e.type === 'buy') buy += a;
+      if (e.type === 'cash_in') cashIn += a; if (e.type === 'cash_out') cashOut += a;
     });
-    const net = (work - cashIn) - (buy - cashOut);
-    return { work, buy, cashIn, cashOut, net };
+    return { work, buy, cashIn, cashOut, net: (work - cashIn) - (buy - cashOut) };
   }
-
   function renderShops() {
     const list = document.getElementById('shops-list');
     list.innerHTML = db.shops.length ? db.shops.map(s => {
       const b = calcShopBalance(s);
       const label = b.net > 0 ? `Receivable: Rs. ${b.net}` : b.net < 0 ? `Payable: Rs. ${Math.abs(b.net)}` : 'Settled';
-      const cls = b.net > 0 ? 'badge-green' : b.net < 0 ? 'badge-red' : 'badge-green';
-      return `
-        <div class="shop-list-item" onclick="openShop(${s.id})">
-          <div>
-            <strong>🏪 ${s.name}</strong>
-            <div class="meta">${s.phone || 'No phone'} • ${(s.entries || []).length} entries</div>
-          </div>
-          <span class="badge ${cls}">${label}</span>
-        </div>
-      `;
-    }).join('') : '<div class="meta">No shops added yet. Add a shop above.</div>';
+      return `<div class="shop-list-item" onclick="openShop(${s.id})">
+        <div><strong>🏪 ${s.name}</strong><div class="meta">${s.phone || 'No phone'} • ${(s.entries||[]).length} entries</div></div>
+        <span class="badge ${b.net >= 0 ? 'badge-green' : 'badge-red'}">${label}</span>
+      </div>`;
+    }).join('') : '<div class="meta">No shops added yet.</div>';
   }
-
   function openShop(id) {
     activeShopId = id;
     document.getElementById('shops-list-view').classList.add('hidden');
     document.getElementById('shop-detail-view').classList.remove('hidden');
     renderShopDetail();
   }
-
   function closeShop() {
     activeShopId = null;
     document.getElementById('shop-detail-view').classList.add('hidden');
     document.getElementById('shops-list-view').classList.remove('hidden');
     renderShops();
   }
-
   function addShopEntry() {
-    const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop) return;
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop) return;
     const date = document.getElementById('sd-date').value || today();
     const type = document.getElementById('sd-type').value;
     const detail = document.getElementById('sd-detail').value.trim();
     const amount = Number(document.getElementById('sd-amount').value) || 0;
-    if (!detail) return alert('Please enter item or work detail.');
+    if (!detail) return alert('Please enter detail.');
     shop.entries.unshift({ id: Date.now(), date, type, detail, amount });
-    saveDB();
-    document.getElementById('sd-detail').value = '';
-    document.getElementById('sd-amount').value = '';
-    renderShopDetail();
+    saveDB(); document.getElementById('sd-detail').value = ''; document.getElementById('sd-amount').value = ''; renderShopDetail();
   }
-
   function editShopEntry(entryId) {
-    const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop) return;
-    const e = shop.entries.find(x => x.id === entryId);
-    if (!e) return;
-    const newDetail = prompt('Edit Detail:', e.detail);
-    if (newDetail === null) return;
-    const newAmt = prompt('Edit Amount (Rs.):', e.amount);
-    if (newAmt === null) return;
-    e.detail = newDetail.trim() || e.detail;
-    e.amount = Number(newAmt) || 0;
-    saveDB();
-    renderShopDetail();
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop) return;
+    const e = shop.entries.find(x => x.id === entryId); if (!e) return;
+    const d = prompt('Edit Detail:', e.detail); if (d === null) return;
+    const a = prompt('Edit Amount (Rs.):', e.amount); if (a === null) return;
+    e.detail = d.trim() || e.detail; e.amount = Number(a) || 0; saveDB(); renderShopDetail();
   }
-
   function delShopEntry(entryId) {
-    const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop || !confirm('Delete this entry?')) return;
-    shop.entries = shop.entries.filter(e => e.id !== entryId);
-    saveDB();
-    renderShopDetail();
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop || !confirm('Delete?')) return;
+    shop.entries = shop.entries.filter(e => e.id !== entryId); saveDB(); renderShopDetail();
   }
-
   function clearCurrentShop() {
-    const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop || !confirm(`Clear all entries for ${shop.name}?`)) return;
-    shop.entries = [];
-    saveDB();
-    renderShopDetail();
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop || !confirm(`Clear all entries for ${shop.name}?`)) return;
+    shop.entries = []; saveDB(); renderShopDetail();
   }
-
   function renderShopDetail() {
-    const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop) return;
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop) return;
     const b = calcShopBalance(shop);
     document.getElementById('sd-title').textContent = '🏪 ' + shop.name;
     const badge = document.getElementById('sd-badge');
     badge.textContent = b.net > 0 ? `Receivable: Rs. ${b.net}` : b.net < 0 ? `Payable: Rs. ${Math.abs(b.net)}` : 'Settled (Rs. 0)';
     badge.className = 'badge ' + (b.net >= 0 ? 'badge-green' : 'badge-red');
     document.getElementById('sd-summary').textContent = `Repairs (+): Rs. ${b.work} | Purchases (-): Rs. ${b.buy} | Received: Rs. ${b.cashIn} | Paid: Rs. ${b.cashOut}`;
-
-    const typeNames = {
-      work: 'Repair Done (+)',
-      buy: 'Item Purchased (-)',
-      cash_in: 'Cash Received',
-      cash_out: 'Cash Paid'
-    };
-
-    const el = document.getElementById('sd-entries');
-    el.innerHTML = shop.entries.length ? shop.entries.map(e => `
+    const typeNames = { work: 'Repair Done (+)', buy: 'Item Purchased (-)', cash_in: 'Cash Received', cash_out: 'Cash Paid' };
+    document.getElementById('sd-entries').innerHTML = shop.entries.length ? shop.entries.map(e => `
       <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-weight:600;">${e.detail}</div>
-          <div class="meta">${e.date} • ${typeNames[e.type]} ${Number(e.amount) === 0 ? '• <span style="color:#b45309;">Rate Pending</span>' : ''}</div>
-        </div>
+        <div><div style="font-weight:600;">${e.detail}</div><div class="meta">${e.date} • ${typeNames[e.type]}</div></div>
         <div style="display:flex; align-items:center; gap:6px;">
           <strong style="color:${(e.type==='work'||e.type==='cash_out')?'var(--success)':'var(--danger)'};">Rs. ${e.amount}</strong>
           <button class="btn btn-warning btn-sm" onclick="editShopEntry(${e.id})">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="delShopEntry(${e.id})">✕</button>
         </div>
-      </div>
-    `).join('') : '<div class="meta">No entries in this shop ledger yet.</div>';
+      </div>`).join('') : '<div class="meta">No entries yet.</div>';
   }
-
   function sendShopWhatsApp() {
-    const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop) return;
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop) return;
     const b = calcShopBalance(shop);
-    let lines = `Assalam-o-Alaikum *${shop.name}*,\nHere is your account statement from Friends Electronic:\n\n`;
+    let lines = `Assalam-o-Alaikum *${shop.name}*,\nHere is your account statement:\n\n`;
     shop.entries.slice().reverse().forEach((e, i) => {
       const t = e.type === 'work' ? 'Repair (+)' : e.type === 'buy' ? 'Purchase (-)' : e.type === 'cash_in' ? 'Received' : 'Paid';
       lines += `${i+1}. ${e.date} | ${e.detail} [${t}]: Rs. ${e.amount}\n`;
     });
-    lines += `\n• Total Repairs (+): Rs. ${b.work}\n`;
-    lines += `• Total Purchases (-): Rs. ${b.buy}\n`;
-    if (b.cashIn) lines += `• Cash Received: Rs. ${b.cashIn}\n`;
-    if (b.cashOut) lines += `• Cash Paid: Rs. ${b.cashOut}\n`;
-    lines += `\n*Net Balance: ${b.net > 0 ? 'Receivable Rs. ' + b.net : b.net < 0 ? 'Payable Rs. ' + Math.abs(b.net) : 'Settled (Rs. 0)'}*\nThank you!`;
+    lines += `\n*Net Balance: ${b.net > 0 ? 'Receivable Rs. ' + b.net : b.net < 0 ? 'Payable Rs. ' + Math.abs(b.net) : 'Settled (Rs. 0)'}*\nThank you!\n\n*Friends Electronic*`;
     openWhatsAppPrompt(shop.phone, lines);
+  }
+  function sendShopReminder() {
+    const shop = db.shops.find(s => s.id === activeShopId); if (!shop) return;
+    const b = calcShopBalance(shop);
+    if (b.net <= 0) return alert('No receivable balance from this shop.');
+    const msg = `Assalam-o-Alaikum *${shop.name}*,\nHope you are doing well. This is a polite reminder regarding your pending account balance of *Rs. ${b.net}* at *Friends Electronic*.\n\nKindly clear it at your earliest convenience. You can also send via EasyPaisa: *${SHOP_INFO.easypaisa}*\n\nThank you!\n*Friends Electronic*`;
+    openWhatsAppPrompt(shop.phone, msg);
   }
 
   // ===== BACKUP & RESTORE =====
   function exportBackup() {
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `friends-electronic-backup-${today()}.json`;
-    a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `friends-electronic-backup-${today()}.json`; a.click();
   }
-
   function importBackup(event) {
-    const file = event.target.files[0];
-    if (!file) return;
+    const file = event.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
       try {
         const data = JSON.parse(e.target.result);
         if (data.customers && data.shops) {
-          db = data;
-          saveDB();
-          renderDashboard();
-          alert('Backup restored successfully!');
-        } else {
-          alert('Invalid backup file.');
-        }
-      } catch {
-        alert('Error reading backup file.');
-      }
+          if (!data.otherExpenses) data.otherExpenses = [];
+          db = data; saveDB(); renderDashboard(); alert('Backup restored successfully!');
+        } else alert('Invalid backup file.');
+      } catch { alert('Error reading backup file.'); }
     };
     reader.readAsText(file);
   }
