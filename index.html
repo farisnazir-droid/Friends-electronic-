@@ -1,143 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Friends Electronic</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#111;color:#fff;padding-bottom:75px}
-header{background:#000;border-bottom:2px solid #d4af37;padding:14px;direction:ltr}
-header h1{margin:0;color:#d4af37;font-size:24px}
-header p{margin:3px 0;color:#ddd;font-size:13px}
-.topbtns{float:right}
-button{background:#d4af37;color:#000;border:0;padding:9px 12px;border-radius:9px;font-weight:bold;margin:3px;cursor:pointer}
-button.dark{background:#333;color:#fff}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:9px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
-main{padding:14px}
-.card{background:#1d1d1d;border:1px solid #444;border-radius:14px;padding:14px;margin:10px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.big{font-size:22px;color:#d4af37;font-weight:bold}
-nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #d4af37;display:flex;direction:ltr}
-nav button{flex:1;background:none;color:#fff;font-size:12px;padding:10px 2px}
-nav button.active{color:#d4af37}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;padding:16px;z-index:9}
-.modalbox{background:#1d1d1d;border-radius:16px;padding:16px;max-width:520px;margin:auto}
-.biz{background:linear-gradient(145deg,#050505,#2a2105);border:2px solid #d4af37;border-radius:20px;padding:28px;text-align:center;direction:ltr}
-.biz h1{color:#d4af37;margin:5px}
-.biz a{color:#fff;text-decoration:none}
-.gold{color:#d4af37}
-[dir=rtl] .card,[dir=rtl] main{text-align:right}
-</style>
-</head>
-<body>
-
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#111;color:#fff;padding-bottom:80px}
+header{background:#000;border-bottom:2px solid #d4af37;padding:12px}
+h1{color:#d4af37;margin:4px 0;font-size:22px}
+button{background:#d4af37;border:0;padding:10px 12px;border-radius:9px;font-weight:bold;margin:3px}
+.dark{background:#333;color:#fff}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:9px;background:#222;color:#fff;border:1px solid #555;font-size:16px}
+main{padding:14px}.card{background:#1d1d1d;border:1px solid #444;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:22px;color:#d4af37;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #d4af37;display:flex}
+nav button{flex:1;background:none;color:#fff;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);overflow:auto;padding:15px;z-index:9}
+.box{background:#1d1d1d;border-radius:16px;padding:16px;max-width:520px;margin:auto}
+.biz{background:#050505;border:2px solid #d4af37;border-radius:20px;padding:25px;text-align:center}
+.biz a{color:#fff}.gold{color:#d4af37}
+</style></head><body>
 <header>
-<div class="topbtns">
+<div style="float:right">
 <button onclick="setLang('en')">EN</button><button onclick="setLang('ur')">اردو</button>
-<button onclick="openModal('contactsModal')">📇</button>
-<button onclick="openModal('cardModal')">💳</button>
+<button onclick="openM('contactsM')">📇</button><button onclick="openM('cardM')">💳</button>
 </div>
-<h1>⚡ FRIENDS ELECTRONIC</h1>
-<p>Advanced Electronics Solutions</p>
+<h1>⚡ FRIENDS ELECTRONIC</h1><div>Advanced Electronics Solutions</div>
 </header>
-
 <main id="main">
-<section id="home">
-<div class="grid">
-<div class="card"><span data-en="Total Repairs" data-ur="کل مرمت"></span><div class="big" id="tRep">0</div></div>
-<div class="card"><span data-en="Total Balance" data-ur="کل بقایا"></span><div class="big" id="tBal">0</div></div>
-<div class="card"><span data-en="Stock Items" data-ur="اسٹاک کی چیزیں"></span><div class="big" id="tStock">0</div></div>
-<div class="card"><span data-en="Expenses" data-ur="خرچہ"></span><div class="big" id="tExp">0</div></div>
-</div>
-</section>
+<section id="home"><div class="grid">
+<div class="card">Total Repairs / کل مرمت<div class="big" id="tRep">0</div></div>
+<div class="card">Total Balance / کل بقایا<div class="big" id="tBal">0</div></div>
+<div class="card">Stock / اسٹاک<div class="big" id="tStock">0</div></div>
+<div class="card">Expenses / خرچہ<div class="big" id="tExp">0</div></div>
+</div></section>
 
 <section id="repairs" style="display:none">
-<h2 data-en="New Customer Repair" data-ur="نیا کسٹمر مرمت"></h2>
-<select id="rCustomerSel" onchange="fillCustomer()"></select>
+<h2>New Repair / نیا کسٹمر مرمت</h2>
+<select id="rSel" onchange="fillC()"></select>
 <input id="rName" placeholder="Customer Name / کسٹمر کا نام">
 <input id="rShop" placeholder="Shop Name / دکان کا نام">
 <input id="rPhone" placeholder="Mobile Number">
 <input id="rItem" placeholder="Item / چیز">
 <input id="rBill" type="number" placeholder="Total Bill / کل بل">
 <input id="rPaid" type="number" placeholder="Paid / ادا شدہ">
-<input id="rWarranty" type="number" value="45" placeholder="Warranty Days">
-<button onclick="addRepair()" data-en="Save Repair" data-ur="مرمت محفوظ کرو"></button>
-<div id="repairList"></div>
-</section>
+<input id="rWar" type="number" value="45">
+<button onclick="addRepair()">Save / محفوظ کرو</button>
+<div id="repairList"></div></section>
 
 <section id="stock" style="display:none">
-<h2 data-en="Stock" data-ur="اسٹاک"></h2>
-<select id="sSupplier"></select>
-<input id="sItem" placeholder="Item Name / چیز کا نام">
+<h2>Stock / اسٹاک</h2><select id="sSup"></select>
+<input id="sItem" placeholder="Item / چیز">
 <input id="sQty" type="number" placeholder="Quantity / تعداد">
 <input id="sPrice" type="number" placeholder="Price / قیمت">
-<button onclick="addStock()" data-en="Add Stock" data-ur="اسٹاک شامل کرو"></button>
-<div id="stockList"></div>
-</section>
+<button onclick="addStock()">Add / شامل کرو</button>
+<div id="stockList"></div></section>
 
 <section id="expenses" style="display:none">
-<h2 data-en="Expenses" data-ur="خرچہ"></h2>
-<select id="eSupplier"></select>
-<input id="eTitle" placeholder="Expense / خرچہ کس چیز کا">
-<input id="eAmount" type="number" placeholder="Amount / رقم">
-<button onclick="addExpense()" data-en="Add Expense" data-ur="خرچہ شامل کرو"></button>
-<div id="expenseList"></div>
-</section>
+<h2>Expenses / خرچہ</h2><select id="eSup"></select>
+<input id="eTitle" placeholder="Expense / خرچہ">
+<input id="eAmt" type="number" placeholder="Amount / رقم">
+<button onclick="addExp()">Add / شامل کرو</button>
+<div id="expList"></div></section>
 
 <section id="regular" style="display:none">
-<h2 data-en="Regular Customers" data-ur="مستقل کسٹمر"></h2>
+<h2>Regular Customers / مستقل کسٹمر</h2>
 <input id="cName" placeholder="Name / نام">
 <input id="cShop" placeholder="Shop Name / دکان کا نام">
 <input id="cPhone" placeholder="Mobile Number">
-<button onclick="saveCustomer()" id="cBtn">➕ Add</button>
-<div id="customerList"></div>
-</section>
+<button onclick="saveC()">➕ Add / Edit Save</button>
+<div id="custList"></div></section>
 </main>
 
 <nav>
-<button onclick="showTab('home',this)" class="active">🏠<br>Home</button>
-<button onclick="showTab('repairs',this)">🔧<br>Repairs</button>
-<button onclick="showTab('stock',this)">📦<br>Stock</button>
-<button onclick="showTab('expenses',this)">💸<br>Expenses</button>
-<button onclick="showTab('regular',this)">👥<br>Regular</button>
+<button onclick="tab('home')">🏠<br>Home</button>
+<button onclick="tab('repairs')">🔧<br>Repairs</button>
+<button onclick="tab('stock')">📦<br>Stock</button>
+<button onclick="tab('expenses')">💸<br>Expenses</button>
+<button onclick="tab('regular')">👥<br>Regular</button>
 </nav>
 
-<div class="modal" id="contactsModal"><div class="modalbox">
-<h2>📇 Contacts</h2>
-<p>Saman Wali Shops / سامان والی دکانیں</p>
+<div class="modal" id="contactsM"><div class="box">
+<h2>📇 Contacts / سامان والی دکانیں</h2>
 <input id="pName" placeholder="Name / نام">
 <input id="pShop" placeholder="Shop Name / دکان کا نام">
 <input id="pPhone" placeholder="Mobile Number">
-<button onclick="saveSupplier()" id="pBtn">➕ Add Contact</button>
-<div id="supplierList"></div>
-<button class="dark" onclick="closeModal('contactsModal')">Close</button>
+<button onclick="saveP()">➕ Add / Edit Save</button>
+<div id="supList"></div>
+<button class="dark" onclick="closeM('contactsM')">Close</button>
 </div></div>
 
-<div class="modal" id="cardModal"><div class="modalbox">
-<div class="biz">
-<div style="font-size:38px">⚡</div>
-<h1>FRIENDS ELECTRONIC</h1>
+<div class="modal" id="cardM"><div class="box"><div class="biz">
+<div style="font-size:36px">⚡</div><h1>FRIENDS ELECTRONIC</h1>
 <p class="gold">Advanced Electronics Solutions</p>
-<p>Repair • Service • Maintenance</p>
-<p><i>Service You Can Trust</i></p>
-<hr style="border-color:#d4af37">
+<p>Repair • Service • Maintenance</p><p><i>Service You Can Trust</i></p>
 <p>📞 <a href="tel:03401510236">0340-1510236</a></p>
 <p>📞 <a href="tel:03435589417">0343-5589417</a></p>
-<p>📍 Main Bazaar, Mirpur Road, Gulpur</p>
-</div>
+<p>📍 Main Bazaar, Mirpur Road, Gulpur</p></div>
 <button onclick="window.open('https://maps.app.goo.gl/u2PK9QdzLG5ALtax7')">📍 Location</button>
 <button onclick="shareCard()">📲 WhatsApp</button>
-<button class="dark" onclick="closeModal('cardModal')">Close</button>
+<button class="dark" onclick="closeM('cardM')">Close</button>
 </div></div>
 
-<div class="modal" id="billModal"><div class="modalbox">
-<button onclick="billLang='en';drawBill()">Bill: English</button>
-<button onclick="billLang='ur';drawBill()">Bill: اردو</button>
+<div class="modal" id="billM"><div class="box">
+<button onclick="billLang='en';drawBill()">Bill English</button>
+<button onclick="billLang='ur';drawBill()">Bill اردو</button>
 <div id="billText" class="card"></div>
 <button onclick="shareBill()">📲 WhatsApp</button>
-<button class="dark" onclick="closeModal('billModal')">Close</button>
+<button class="dark" onclick="closeM('billM')">Close</button>
 </div></div>
 
 <script>
-let db=JSON
+var db=JSON.parse(localStorage.getItem('friendsDB2')||'{"repairs":[],"stock":[],"expenses":[],"customers":[],"suppliers":[]}');
+var editC=-1,editP=-1,billLang='en',cur=null;
+function g(id){return document.getElementById(id)}
+function save(){localStorage.setItem('friendsDB2',JSON.stringify(db));render()}
+function setLang(l){g('main').dir=(l=='ur'?'rtl':'ltr');localStorage.setItem('lang',l)}
+function tab(id){var s=document.querySelectorAll('main section');for(var i=0;i<s.length;i++)s[i].style.display='none';g(id).style.display='block'}
+function openM(id){g(id).style.display='block'}
+function closeM(id){g(id).style.display='none'}
+function fillC(){var c=db.customers[g('rSel').value];if(c){g('rName').value=c.name;g('rShop').value=c.shop;g('rPhone').value=c.phone}}
+function addRepair(){db.repairs.unshift({name:g('rName').value,shop:g('rShop').value,phone:g('rPhone').value,item:g('rItem').value,bill:+g('rBill').value||0,paid:+g('rPaid').value||0,war:+g('rWar').value||0,date:new Date().toLocaleDateString('en-GB')});save();alert('Saved / محفوظ ہو گیا')}
+function addStock(){var s=db.suppliers[g('sSup').value];db.stock.unshift({item:g('sItem').value,qty:g('sQty').value,price:g('sPrice').value,from:s?(s.shop||s.name):''});save()}
+function addExp(){var s=db.suppliers[g('eSup').value];db.expenses.unshift({title:g('eTitle').value,amt:+g('eAmt').value||0,from:s?(s.shop||s.name):''});save()}
+function saveC(){var o={name:g('cName').value,shop:g('cShop').value,phone:g('cPhone').value};if(editC>=0)db.customers[editC]=o;else db.customers.push(o);editC=-1;g('cName').value=g('cShop').value=g('cPhone').value='';save()}
+function saveP(){var o={name:g('pName').value,shop:g('pShop').value,phone:g('pPhone').value};if(editP>=0)db.suppliers[editP]=o;else db.suppliers.push(o);editP=-1;g('pName').value=g('pShop').value=g('pPhone').value='';save()}
+function editCust(i){var c=db.customers[i];g('cName').value=c.name;g('cShop').value=c.shop;g('cPhone').value=c.phone;editC=i;window.scrollTo(0,0)}
+function editSup(i){var c=db.suppliers[i];g('pName').value=c.name;g('pShop').value=c.shop;g('pPhone').value=c.phone;editP=i}
+function del(t,i){if(confirm('Delete?')){db[t].splice(i,1);save()}}
+function openBill(i){cur=db.repairs[i];drawBill();openM('billM')}
+function drawBill(){var r=cur,b=r.bill-r.paid;var end=new Date(Date.now()+r.war*86400000).toLocaleDateString('en-GB');g('billText').dir=(billLang=='ur'?'rtl':'ltr');
+if(billLang=='ur'){g('billText').innerHTML='<div dir="ltr" style="text-align:center"><b class="gold">⚡ FRIENDS ELECTRONIC</b><br>Advanced Electronics Solutions</div><hr>رسید اور وارنٹی کارڈ<br>تاریخ: '+r.date+'<br>کسٹمر: '+r.name+'<br>دکان: '+(r.shop||'-')+'<br>چیز: '+r.item+'<br>🛡️ وارنٹی: '+r.war+' دن<br>آخری تاریخ: '+end+'<br><br>کل بل: '+r.bill+' روپے<br>ادا شدہ: '+r.paid+' روپے<br>بقایا: '+b+' روپے';}
+else{g('billText').innerHTML='<div style="text-align:center"><b class="gold">⚡ FRIENDS ELECTRONIC</b><br>Advanced Electronics Solutions</div><hr>Receipt and Warranty Card<br>Date: '+r.date+'<br>Customer: '+r.name+'<br>Shop: '+(r.shop||'-')+'<br>Item: '+r.item+'<br>🛡️ Warranty: '+r.war+' Days<br>Valid Till: '+end+'<br><br>Total Bill: Rs. '+r.bill+'<br>Paid: Rs. '+r.paid+'<br>Balance: Rs. '+b;}}
+function shareBill(){window.open('https://wa.me/?text='+encodeURIComponent(g('billText').innerText))}
+function shareCard(){window.open('https://wa.me/?text='+encodeURIComponent('FRIENDS ELECTRONIC\nAdvanced Electronics Solutions\nRepair - Service - Maintenance\nService You Can Trust\n0340-1510236\n0343-5589417\nMain Bazaar, Mirpur Road, Gulpur\nhttps://maps.app.goo.gl/u2PK9QdzLG5ALtax7'))}
+function render(){
+g('tRep').innerText=db.repairs.length;
+var bal=0,exp=0,i;for(i=0;i<db.repairs.length;i++)bal+=db.repairs[i].bill-db.repairs[i].paid;
+for(i=0;i<db.expenses.length;i++)exp+=db.expenses[i].amt;
+g('tBal').innerText='Rs. '+bal;g('tStock').innerText=db.stock.length;g('tExp').innerText='Rs. '+exp;
+var h='<option value="">-- Regular Customer --</option>';
+for(i=0;i<db.customers.length;i++)h+='<option value="'+i+'">'+(db.customers[i].shop||db.customers[i].name)+'</option>';
+g('rSel').innerHTML=h;
+h='<option value="">-- Saman Wali Shop --</option>';
+for(i=0;i<db.suppliers.length;i++)h+='<option value="'+i+'">'+(db.suppliers[i].shop||db.suppliers[i].name)+'</option>';
+g('sSup').innerHTML=h;g('eSup').innerHTML=h;
+h='';for(i=0;i<db.repairs.length;i++){var r=db.repairs[i];h+='<div class="card"><b>'+(r.shop||r.name)+'</b><br>'+r.name+' - '+r.item+'<br>Bill '+r.bill+' Paid '+r.paid+' Balance '+(r.bill-r.paid)+'<br><button onclick="openBill('+i+')">Bill</button><button class="dark" onclick="del(\'repairs\','+i+')">Delete</button></div>'}
+g('repairList').innerHTML=h;
+h='';for(i=0;i<db.stock.length;i++){var s=db.stock[i];h+='<div class="card"><b>'+s.item+'</b><br>'+(s.from?'Saman liya: '+s.from+'<br>':'')+'Qty '+s.qty+' Rs. '+s.price+'</div>'}
+g('stockList').innerHTML=h;
+h='';for(i=0;i<db.expenses.length;i++){var e=db.expenses[i];h+='<div class="card"><b>'+(e.from||e.title)+'</b><br>'+e.title+' Rs. '+e.amt+'</div>'}
+g('expList').innerHTML=h;
+h='';for(i=0;i<db.customers.length;i++){var c=db.customers[i];h+='<div class="card"><b>'+(c.shop||c.name)+'</b><br>'+c.name+'<br>'+c.phone+'<br><button onclick="editCust('+i+')">Edit</button><button onclick="location.href=\'tel:'+c.phone+'\'">Call</button><button class="dark" onclick="del(\'customers\','+i+')">Delete</button></div>'}
+g('custList').innerHTML=h;
+h='';for(i=0;i<db.suppliers.length;i++){var p=db.suppliers[i];h+='<div class="card"><b>'+(p.shop||p.name)+'</b><br>'+p.name+'<br>'+p.phone+'<br><button onclick="editSup('+i+')">Edit</button><button onclick="location.href=\'tel:'+p.phone+'\'">Call</button><button class="dark" onclick="del(\'suppliers\','+i+')">Delete</button></div>'}
+g('supList').innerHTML=h;
+}
+setLang(localStorage.getItem('lang')||'en');render();
+</script></body></html>
