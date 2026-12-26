@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sam Electronics Repair Shop</title>
+  <title>Friends Electronic Repair Shop</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -26,7 +26,7 @@
       display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
-    header h1 { font-size: 1.1rem; font-weight: 700; }
+    header h1 { font-size: 1.08rem; font-weight: 700; }
     header button {
       background: rgba(255,255,255,0.2); border: none; color: #fff;
       padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
@@ -65,19 +65,21 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-outline { background: #e2e8f0; color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: auto; margin-top: 0; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; width: auto; margin-top: 0; }
     .item-card {
       border: 1px solid var(--border); border-radius: 10px; padding: 11px;
       margin-bottom: 10px; background: #f8fafc;
     }
-    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
     .badge {
-      font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; font-weight: 600;
+      font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; font-weight: 600; white-space: nowrap;
     }
     .badge-red { background: #fee2e2; color: var(--danger); }
     .badge-green { background: #dcfce7; color: var(--success); }
+    .badge-amber { background: #fef3c7; color: #b45309; }
     .meta { font-size: 0.82rem; color: #334155; line-height: 1.45; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .shop-list-item {
@@ -105,13 +107,13 @@
 <body>
 
 <header>
-  <h1>⚡ Repair Shop Hisaab</h1>
+  <h1>⚡ Friends Electronic</h1>
   <button onclick="exportBackup()">☁️ Backup</button>
 </header>
 
 <div class="container">
 
-  <!-- PAGE 1: DASHBOARD & CHOTA KAAM -->
+  <!-- PAGE 1: DASHBOARD & QUICK EARNING -->
   <div id="page-dashboard" class="page active">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -120,50 +122,50 @@
       </div>
       <div class="stats-grid">
         <div class="stat-box green">
-          <div class="stat-label">Kul Kamai (Income)</div>
+          <div class="stat-label">Total Income</div>
           <div class="stat-val" id="stat-income">Rs. 0</div>
         </div>
         <div class="stat-box red">
-          <div class="stat-label">Parts Kharcha</div>
+          <div class="stat-label">Parts Expense</div>
           <div class="stat-val" id="stat-expense">Rs. 0</div>
         </div>
         <div class="stat-box blue">
-          <div class="stat-label">Net Profit (Bachat)</div>
+          <div class="stat-label">Net Profit</div>
           <div class="stat-val" id="stat-profit">Rs. 0</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Customer Baqi</div>
+          <div class="stat-label">Customer Balance</div>
           <div class="stat-val" id="stat-pending">Rs. 0</div>
         </div>
       </div>
     </div>
 
-    <!-- Chota Kaam / Quick Earning -->
+    <!-- Quick Earning -->
     <div class="card">
-      <h2>⚡ Chota Kaam (Quick Earning)</h2>
+      <h2>⚡ Quick Earning (Small Jobs)</h2>
       <div class="row-2">
         <div>
           <label>Date</label>
           <input type="date" id="q-date" />
         </div>
         <div>
-          <label>Raqam (Rs.)</label>
+          <label>Amount (Rs.)</label>
           <input type="number" id="q-amount" placeholder="e.g. 100" />
         </div>
       </div>
-      <label>Kaam ki Tafseel (Optional)</label>
+      <label>Note (Optional)</label>
       <input type="text" id="q-note" placeholder="e.g. Jack / Wire / Fuse" />
-      <button class="btn btn-success" onclick="addQuick()">+ Quick Earning Save Karein</button>
+      <button class="btn btn-success" onclick="addQuick()">+ Save Quick Earning</button>
     </div>
 
     <div class="card">
-      <h2>Recent Chota Kaam</h2>
+      <h2>Recent Quick Earnings</h2>
       <div id="quick-list"></div>
     </div>
 
     <div class="card">
-      <h2>Data Backup & Restore (Google Drive)</h2>
-      <p class="meta" style="margin-bottom:8px;">Backup file download karke apni Google Drive mein save rakhein taake mobile kharab hone par data wapas aa sake.</p>
+      <h2>Backup & Restore (Google Drive)</h2>
+      <p class="meta" style="margin-bottom:8px;">Download a backup file and save it to Google Drive to keep your data safe.</p>
       <div class="row-2">
         <button class="btn btn-primary btn-sm" style="width:100%;" onclick="exportBackup()">⬇️ Download Backup</button>
         <label class="btn btn-outline btn-sm" style="width:100%; margin:0; text-align:center;">
@@ -177,24 +179,24 @@
   <!-- PAGE 2: CUSTOMER REPAIRS -->
   <div id="page-customers" class="page">
     <div class="card">
-      <h2>➕ Naya Customer Repair</h2>
+      <h2>➕ New Customer Repair</h2>
       <div class="row-2">
         <div>
           <label>Date</label>
           <input type="date" id="c-date" />
         </div>
         <div>
-          <label>Customer Name</label>
+          <label>Customer Name (Optional)</label>
           <input type="text" id="c-name" placeholder="e.g. Kashif" />
         </div>
       </div>
       <div class="row-2">
         <div>
-          <label>Phone Number</label>
+          <label>Phone (Optional)</label>
           <input type="tel" id="c-phone" placeholder="03001234567" />
         </div>
         <div>
-          <label>Item</label>
+          <label>Item (Optional)</label>
           <input type="text" id="c-item" list="item-list" placeholder="LED TV / Charger" />
           <datalist id="item-list">
             <option value="LED TV"></option>
@@ -206,11 +208,11 @@
           </datalist>
         </div>
       </div>
-      <label>Fault Details</label>
+      <label>Fault Details (Optional)</label>
       <input type="text" id="c-fault" placeholder="e.g. Power supply dead / Backlight" />
       <div class="row-2">
         <div>
-          <label>Total Payment (Rs.)</label>
+          <label>Total Bill (Rs.)</label>
           <input type="number" id="c-total" placeholder="0" oninput="calcBal()" />
         </div>
         <div>
@@ -219,35 +221,35 @@
         </div>
       </div>
       <div class="meta" style="margin-top:6px; font-weight:700;">
-        Baqi Raqam (Remaining): <span id="c-bal-preview" style="color:var(--danger);">Rs. 0</span>
+        Remaining Balance: <span id="c-bal-preview" style="color:var(--danger);">Rs. 0</span>
       </div>
       <button class="btn btn-primary" onclick="addCustomer()">Save Customer Record</button>
     </div>
 
     <div class="card">
       <h2>Customer Records</h2>
-      <input type="text" class="search-box" id="c-search" placeholder="🔍 Naam, phone ya item se dhoondein..." oninput="renderCustomers()" />
+      <input type="text" class="search-box" id="c-search" placeholder="🔍 Search by name, phone or item..." oninput="renderCustomers()" />
       <div id="customer-list"></div>
     </div>
   </div>
 
-  <!-- PAGE 3: SPARE PARTS KHARCHA -->
+  <!-- PAGE 3: SPARE PARTS EXPENSE -->
   <div id="page-parts" class="page">
     <div class="card">
-      <h2>🔧 Spare Parts Kharcha Add Karein</h2>
+      <h2>🔧 Add Spare Part Expense</h2>
       <div class="row-2">
         <div>
           <label>Date</label>
           <input type="date" id="p-date" />
         </div>
         <div>
-          <label>Total Price (Rs.)</label>
+          <label>Price (Rs. - Optional)</label>
           <input type="number" id="p-price" placeholder="e.g. 600" />
         </div>
       </div>
       <label>Part Name & Detail</label>
       <input type="text" id="p-name" placeholder="e.g. 2x TDA7388 Audio IC" />
-      <button class="btn btn-danger" onclick="addPart()">+ Kharcha Save Karein</button>
+      <button class="btn btn-danger" onclick="addPart()">+ Save Expense</button>
     </div>
 
     <div class="card">
@@ -256,71 +258,69 @@
     </div>
   </div>
 
-  <!-- PAGE 4: SHOPS KHATA (MULTIPLE SHOPS) -->
+  <!-- PAGE 4: SHOPS LEDGER (TWO-WAY) -->
   <div id="page-shops" class="page">
-    <!-- Shops Title List View -->
     <div id="shops-list-view">
       <div class="card">
-        <h2>➕ Nayi Shop Add Karein</h2>
+        <h2>➕ Add New Shop</h2>
         <div class="row-2">
           <div>
             <label>Shop Name (Title)</label>
             <input type="text" id="s-new-name" placeholder="e.g. Kashmir Mobile" />
           </div>
           <div>
-            <label>Phone Number</label>
+            <label>Phone (Optional)</label>
             <input type="tel" id="s-new-phone" placeholder="03001234567" />
           </div>
         </div>
-        <button class="btn btn-primary" onclick="addShop()">+ Shop Banayein</button>
+        <button class="btn btn-primary" onclick="addShop()">+ Create Shop</button>
       </div>
 
       <div class="card">
-        <h2>Aapki Shops (Khata List)</h2>
+        <h2>Your Shops (Ledger List)</h2>
         <div id="shops-list"></div>
       </div>
     </div>
 
-    <!-- Single Shop Detail View (Lena / Dena) -->
     <div id="shop-detail-view" class="hidden">
-      <button class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="closeShop()">← Wapas Shops List</button>
+      <button class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="closeShop()">← Back to Shops</button>
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h2 id="sd-title" style="margin:0;">Shop Name</h2>
           <span id="sd-badge" class="badge badge-green">Rs. 0</span>
         </div>
         <div class="meta" id="sd-summary" style="margin:6px 0 10px;"></div>
-        <button class="btn btn-wa" onclick="sendShopWhatsApp()">💬 Send Monthly Hisaab on WhatsApp</button>
+        <button class="btn btn-wa" onclick="sendShopWhatsApp()">💬 Send Statement on WhatsApp</button>
       </div>
 
       <div class="card">
-        <h2>Nayi Entry (Lena / Dena)</h2>
+        <h2>New Entry (Quick Save Allowed)</h2>
         <div class="row-2">
           <div>
             <label>Date</label>
             <input type="date" id="sd-date" />
           </div>
           <div>
-            <label>Type</label>
+            <label>Entry Type</label>
             <select id="sd-type">
-              <option value="work">Kaam Diya (Lena +)</option>
-              <option value="buy">Samaan Liya (Dena -)</option>
-              <option value="cash_in">Cash Wasool (Received)</option>
-              <option value="cash_out">Cash Ada (Paid)</option>
+              <option value="work">Repair Done (+ Receivable)</option>
+              <option value="buy">Item Purchased (- Payable)</option>
+              <option value="cash_in">Cash Received</option>
+              <option value="cash_out">Cash Paid</option>
             </select>
           </div>
         </div>
-        <label>Tafseel (Detail)</label>
-        <input type="text" id="sd-detail" placeholder="e.g. LCD Repair / Charger Liya" />
-        <label>Amount (Rs.)</label>
-        <input type="number" id="sd-amount" placeholder="e.g. 1500" />
+        <label>Detail (e.g. Charger, LCD Repair)</label>
+        <input type="text" id="sd-detail" placeholder="Only detail is required, rate can be added later" />
+        <label>Amount (Rs. - Optional)</label>
+        <input type="number" id="sd-amount" placeholder="Leave blank to add later" />
         <button class="btn btn-primary" onclick="addShopEntry()">Save Entry</button>
       </div>
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h2 style="margin:0;">Khata Entries</h2>
-          <button class="btn btn-danger btn-sm" onclick="clearCurrentShop()">Clear Hisaab</button>
+          <h2 style="margin:0;">Ledger Entries</h2>
+          <button class="btn btn-danger btn-sm" onclick="clearCurrentShop()">Clear Ledger</button>
         </div>
         <div id="sd-entries"></div>
       </div>
@@ -363,6 +363,16 @@
     return clean;
   }
 
+  function openWhatsAppPrompt(defaultPhone, message) {
+    const input = prompt('Enter WhatsApp number (leave blank to pick contact in WhatsApp):', defaultPhone || '');
+    if (input === null) return;
+    const phone = fmtPhone(input);
+    const url = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+      : `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+
   function initDates() {
     document.getElementById('dash-month').value = thisMonth();
     ['q-date', 'c-date', 'p-date', 'sd-date'].forEach(id => {
@@ -385,9 +395,11 @@
   // ===== DASHBOARD & QUICK EARNING =====
   function addQuick() {
     const date = document.getElementById('q-date').value || today();
-    const amount = Number(document.getElementById('q-amount').value);
-    const note = document.getElementById('q-note').value.trim() || 'Chota Kaam';
-    if (!amount || amount <= 0) return alert('Raqam likhein!');
+    const amount = Number(document.getElementById('q-amount').value) || 0;
+    const note = document.getElementById('q-note').value.trim() || 'Quick Job';
+    if (!amount && !document.getElementById('q-note').value.trim()) {
+      return alert('Please enter an amount or note.');
+    }
     db.quick.unshift({ id: Date.now(), date, amount, note });
     saveDB();
     document.getElementById('q-amount').value = '';
@@ -395,8 +407,21 @@
     renderDashboard();
   }
 
+  function editQuick(id) {
+    const x = db.quick.find(i => i.id === id);
+    if (!x) return;
+    const newNote = prompt('Edit Note:', x.note);
+    if (newNote === null) return;
+    const newAmt = prompt('Edit Amount (Rs.):', x.amount);
+    if (newAmt === null) return;
+    x.note = newNote.trim() || x.note;
+    x.amount = Number(newAmt) || 0;
+    saveDB();
+    renderDashboard();
+  }
+
   function delQuick(id) {
-    if (!confirm('Delete karein?')) return;
+    if (!confirm('Delete this entry?')) return;
     db.quick = db.quick.filter(x => x.id !== id);
     saveDB();
     renderDashboard();
@@ -412,8 +437,8 @@
     let sWork = 0;
     db.shops.forEach(shop => {
       (shop.entries || []).forEach(e => {
-        if (e.date.startsWith(m) && (e.type === 'work' || e.type === 'cash_in')) {
-          if (e.type === 'work') sWork += Number(e.amount);
+        if (e.date.startsWith(m) && e.type === 'work') {
+          sWork += Number(e.amount);
         }
       });
     });
@@ -434,12 +459,13 @@
           <div style="font-weight:600; font-size:0.9rem;">${x.note}</div>
           <div class="meta">${x.date}</div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:6px;">
           <span style="color:var(--success); font-weight:700;">Rs. ${x.amount}</span>
+          <button class="btn btn-warning btn-sm" onclick="editQuick(${x.id})">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="delQuick(${x.id})">✕</button>
         </div>
       </div>
-    `).join('') : '<div class="meta">Abhi koi chota kaam add nahi hua.</div>';
+    `).join('') : '<div class="meta">No quick earnings yet.</div>';
   }
 
   // ===== CUSTOMERS =====
@@ -451,17 +477,38 @@
 
   function addCustomer() {
     const date = document.getElementById('c-date').value || today();
-    const name = document.getElementById('c-name').value.trim();
+    const name = document.getElementById('c-name').value.trim() || 'Customer';
     const phone = document.getElementById('c-phone').value.trim();
-    const item = document.getElementById('c-item').value.trim();
+    const item = document.getElementById('c-item').value.trim() || 'Item';
     const fault = document.getElementById('c-fault').value.trim();
     const total = Number(document.getElementById('c-total').value) || 0;
     const paid = Number(document.getElementById('c-paid').value) || 0;
-    if (!name || !item) return alert('Customer ka naam aur item zaroor likhein!');
+    if (name === 'Customer' && item === 'Item' && !fault && !total) {
+      return alert('Please enter at least a name, item, or detail.');
+    }
     db.customers.unshift({ id: Date.now(), date, name, phone, item, fault, total, paid });
     saveDB();
     ['c-name','c-phone','c-item','c-fault','c-total','c-paid'].forEach(id => document.getElementById(id).value = '');
     calcBal();
+    renderCustomers();
+  }
+
+  function editCustomer(id) {
+    const c = db.customers.find(x => x.id === id);
+    if (!c) return;
+    const newItem = prompt('Edit Item:', c.item);
+    if (newItem === null) return;
+    const newFault = prompt('Edit Fault Details:', c.fault || '');
+    if (newFault === null) return;
+    const newTotal = prompt('Edit Total Bill (Rs.):', c.total);
+    if (newTotal === null) return;
+    const newPaid = prompt('Edit Paid Amount (Rs.):', c.paid);
+    if (newPaid === null) return;
+    c.item = newItem.trim() || c.item;
+    c.fault = newFault.trim();
+    c.total = Number(newTotal) || 0;
+    c.paid = Number(newPaid) || 0;
+    saveDB();
     renderCustomers();
   }
 
@@ -474,7 +521,7 @@
   }
 
   function delCustomer(id) {
-    if (!confirm('Record delete karein?')) return;
+    if (!confirm('Delete this customer record?')) return;
     db.customers = db.customers.filter(x => x.id !== id);
     saveDB();
     renderCustomers();
@@ -484,9 +531,8 @@
     const c = db.customers.find(x => x.id === id);
     if (!c) return;
     const rem = Math.max(0, Number(c.total) - Number(c.paid));
-    const msg = `Assalam-o-Alaikum ${c.name},\nAapke repair ka hisaab yeh hai:\n• Date: ${c.date}\n• Item: ${c.item}\n• Fault: ${c.fault || '-'}\n• Total Bill: Rs. ${c.total}\n• Paid: Rs. ${c.paid}\n• *Baqi Raqam: Rs. ${rem}*\nShukriya!`;
-    const phone = fmtPhone(c.phone);
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    const msg = `Assalam-o-Alaikum ${c.name},\nHere are your repair details from Friends Electronic:\n• Date: ${c.date}\n• Item: ${c.item}\n• Fault: ${c.fault || '-'}\n• Total Bill: Rs. ${c.total}\n• Paid: Rs. ${c.paid}\n• *Remaining Balance: Rs. ${rem}*\nThank you!`;
+    openWhatsAppPrompt(c.phone, msg);
   }
 
   function renderCustomers() {
@@ -494,16 +540,19 @@
     const filtered = db.customers.filter(c =>
       c.name.toLowerCase().includes(q) ||
       (c.phone || '').includes(q) ||
-      c.item.toLowerCase().includes(q)
+      c.item.toLowerCase().includes(q) ||
+      (c.fault || '').toLowerCase().includes(q)
     );
     const list = document.getElementById('customer-list');
     list.innerHTML = filtered.length ? filtered.map(c => {
       const rem = Math.max(0, Number(c.total) - Number(c.paid));
+      const badgeText = c.total === 0 ? 'Rate Pending' : rem > 0 ? 'Balance: Rs. ' + rem : 'Paid';
+      const badgeCls = c.total === 0 ? 'badge-amber' : rem > 0 ? 'badge-red' : 'badge-green';
       return `
         <div class="item-card">
           <div class="item-head">
             <strong>${c.name} (${c.item})</strong>
-            <span class="badge ${rem > 0 ? 'badge-red' : 'badge-green'}">${rem > 0 ? 'Baqi: Rs. ' + rem : 'Paid'}</span>
+            <span class="badge ${badgeCls}">${badgeText}</span>
           </div>
           <div class="meta">
             📅 ${c.date} | 📞 ${c.phone || '-'}<br/>
@@ -512,20 +561,21 @@
           </div>
           <div class="actions">
             <button class="btn btn-wa btn-sm" onclick="sendCustomerWA(${c.id})">💬 WhatsApp</button>
-            ${rem > 0 ? `<button class="btn btn-success btn-sm" onclick="markPaidCustomer(${c.id})">✓ Full Paid</button>` : ''}
+            <button class="btn btn-warning btn-sm" onclick="editCustomer(${c.id})">✏️ Edit</button>
+            ${rem > 0 ? `<button class="btn btn-success btn-sm" onclick="markPaidCustomer(${c.id})">✓ Paid</button>` : ''}
             <button class="btn btn-danger btn-sm" onclick="delCustomer(${c.id})">Delete</button>
           </div>
         </div>
       `;
-    }).join('') : '<div class="meta">Koi customer record nahi mila.</div>';
+    }).join('') : '<div class="meta">No customer records found.</div>';
   }
 
   // ===== SPARE PARTS =====
   function addPart() {
     const date = document.getElementById('p-date').value || today();
-    const price = Number(document.getElementById('p-price').value);
+    const price = Number(document.getElementById('p-price').value) || 0;
     const name = document.getElementById('p-name').value.trim();
-    if (!name || !price) return alert('Part ka naam aur price likhein!');
+    if (!name) return alert('Please enter the part name or detail.');
     db.parts.unshift({ id: Date.now(), date, name, price });
     saveDB();
     document.getElementById('p-name').value = '';
@@ -533,8 +583,21 @@
     renderParts();
   }
 
+  function editPart(id) {
+    const p = db.parts.find(x => x.id === id);
+    if (!p) return;
+    const newName = prompt('Edit Part Detail:', p.name);
+    if (newName === null) return;
+    const newPrice = prompt('Edit Price (Rs.):', p.price);
+    if (newPrice === null) return;
+    p.name = newName.trim() || p.name;
+    p.price = Number(newPrice) || 0;
+    saveDB();
+    renderParts();
+  }
+
   function delPart(id) {
-    if (!confirm('Delete karein?')) return;
+    if (!confirm('Delete this expense?')) return;
     db.parts = db.parts.filter(x => x.id !== id);
     saveDB();
     renderParts();
@@ -546,21 +609,22 @@
       <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-weight:600;">${p.name}</div>
-          <div class="meta">${p.date}</div>
+          <div class="meta">${p.date} ${p.price === 0 ? '• <span style="color:#b45309;">Rate Pending</span>' : ''}</div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:6px;">
           <span style="color:var(--danger); font-weight:700;">Rs. ${p.price}</span>
+          <button class="btn btn-warning btn-sm" onclick="editPart(${p.id})">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="delPart(${p.id})">✕</button>
         </div>
       </div>
-    `).join('') : '<div class="meta">Abhi koi spare part kharcha add nahi hua.</div>';
+    `).join('') : '<div class="meta">No spare part expenses added yet.</div>';
   }
 
-  // ===== SHOPS (TWO-WAY LENA/DENA) =====
+  // ===== SHOPS (TWO-WAY LEDGER) =====
   function addShop() {
     const name = document.getElementById('s-new-name').value.trim();
     const phone = document.getElementById('s-new-phone').value.trim();
-    if (!name) return alert('Shop ka naam likhein!');
+    if (!name) return alert('Please enter the shop name.');
     db.shops.push({ id: Date.now(), name, phone, entries: [] });
     saveDB();
     document.getElementById('s-new-name').value = '';
@@ -571,14 +635,12 @@
   function calcShopBalance(shop) {
     let work = 0, buy = 0, cashIn = 0, cashOut = 0;
     (shop.entries || []).forEach(e => {
-      const a = Number(e.amount);
+      const a = Number(e.amount) || 0;
       if (e.type === 'work') work += a;
       if (e.type === 'buy') buy += a;
       if (e.type === 'cash_in') cashIn += a;
       if (e.type === 'cash_out') cashOut += a;
     });
-    // Positive = Shop ne aapko dene hain (Lena)
-    // Negative = Aapne shop ko dene hain (Dena)
     const net = (work - cashIn) - (buy - cashOut);
     return { work, buy, cashIn, cashOut, net };
   }
@@ -587,7 +649,7 @@
     const list = document.getElementById('shops-list');
     list.innerHTML = db.shops.length ? db.shops.map(s => {
       const b = calcShopBalance(s);
-      const label = b.net > 0 ? `Lena: Rs. ${b.net}` : b.net < 0 ? `Dena: Rs. ${Math.abs(b.net)}` : 'Clear';
+      const label = b.net > 0 ? `Receivable: Rs. ${b.net}` : b.net < 0 ? `Payable: Rs. ${Math.abs(b.net)}` : 'Settled';
       const cls = b.net > 0 ? 'badge-green' : b.net < 0 ? 'badge-red' : 'badge-green';
       return `
         <div class="shop-list-item" onclick="openShop(${s.id})">
@@ -598,7 +660,7 @@
           <span class="badge ${cls}">${label}</span>
         </div>
       `;
-    }).join('') : '<div class="meta">Abhi koi shop add nahi ki gayi. Upar se naya title add karein.</div>';
+    }).join('') : '<div class="meta">No shops added yet. Add a shop above.</div>';
   }
 
   function openShop(id) {
@@ -621,8 +683,8 @@
     const date = document.getElementById('sd-date').value || today();
     const type = document.getElementById('sd-type').value;
     const detail = document.getElementById('sd-detail').value.trim();
-    const amount = Number(document.getElementById('sd-amount').value);
-    if (!detail || !amount) return alert('Tafseel aur amount likhein!');
+    const amount = Number(document.getElementById('sd-amount').value) || 0;
+    if (!detail) return alert('Please enter item or work detail.');
     shop.entries.unshift({ id: Date.now(), date, type, detail, amount });
     saveDB();
     document.getElementById('sd-detail').value = '';
@@ -630,9 +692,24 @@
     renderShopDetail();
   }
 
+  function editShopEntry(entryId) {
+    const shop = db.shops.find(s => s.id === activeShopId);
+    if (!shop) return;
+    const e = shop.entries.find(x => x.id === entryId);
+    if (!e) return;
+    const newDetail = prompt('Edit Detail:', e.detail);
+    if (newDetail === null) return;
+    const newAmt = prompt('Edit Amount (Rs.):', e.amount);
+    if (newAmt === null) return;
+    e.detail = newDetail.trim() || e.detail;
+    e.amount = Number(newAmt) || 0;
+    saveDB();
+    renderShopDetail();
+  }
+
   function delShopEntry(entryId) {
     const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop || !confirm('Entry delete karein?')) return;
+    if (!shop || !confirm('Delete this entry?')) return;
     shop.entries = shop.entries.filter(e => e.id !== entryId);
     saveDB();
     renderShopDetail();
@@ -640,7 +717,7 @@
 
   function clearCurrentShop() {
     const shop = db.shops.find(s => s.id === activeShopId);
-    if (!shop || !confirm(`Kya aap ${shop.name} ka purana khata Clear (empty) karna chahte hain?`)) return;
+    if (!shop || !confirm(`Clear all entries for ${shop.name}?`)) return;
     shop.entries = [];
     saveDB();
     renderShopDetail();
@@ -652,15 +729,15 @@
     const b = calcShopBalance(shop);
     document.getElementById('sd-title').textContent = '🏪 ' + shop.name;
     const badge = document.getElementById('sd-badge');
-    badge.textContent = b.net > 0 ? `Lena: Rs. ${b.net}` : b.net < 0 ? `Dena: Rs. ${Math.abs(b.net)}` : 'Clear (Rs. 0)';
+    badge.textContent = b.net > 0 ? `Receivable: Rs. ${b.net}` : b.net < 0 ? `Payable: Rs. ${Math.abs(b.net)}` : 'Settled (Rs. 0)';
     badge.className = 'badge ' + (b.net >= 0 ? 'badge-green' : 'badge-red');
-    document.getElementById('sd-summary').textContent = `Kaam Diya (+): Rs. ${b.work} | Samaan Liya (-): Rs. ${b.buy} | Wasool: Rs. ${b.cashIn} | Ada: Rs. ${b.cashOut}`;
+    document.getElementById('sd-summary').textContent = `Repairs (+): Rs. ${b.work} | Purchases (-): Rs. ${b.buy} | Received: Rs. ${b.cashIn} | Paid: Rs. ${b.cashOut}`;
 
     const typeNames = {
-      work: 'Kaam Diya (+)',
-      buy: 'Samaan Liya (-)',
-      cash_in: 'Cash Wasool',
-      cash_out: 'Cash Ada'
+      work: 'Repair Done (+)',
+      buy: 'Item Purchased (-)',
+      cash_in: 'Cash Received',
+      cash_out: 'Cash Paid'
     };
 
     const el = document.getElementById('sd-entries');
@@ -668,31 +745,32 @@
       <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-weight:600;">${e.detail}</div>
-          <div class="meta">${e.date} • ${typeNames[e.type]}</div>
+          <div class="meta">${e.date} • ${typeNames[e.type]} ${Number(e.amount) === 0 ? '• <span style="color:#b45309;">Rate Pending</span>' : ''}</div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:6px;">
           <strong style="color:${(e.type==='work'||e.type==='cash_out')?'var(--success)':'var(--danger)'};">Rs. ${e.amount}</strong>
+          <button class="btn btn-warning btn-sm" onclick="editShopEntry(${e.id})">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="delShopEntry(${e.id})">✕</button>
         </div>
       </div>
-    `).join('') : '<div class="meta">Is shop mein abhi koi entry nahi hai.</div>';
+    `).join('') : '<div class="meta">No entries in this shop ledger yet.</div>';
   }
 
   function sendShopWhatsApp() {
     const shop = db.shops.find(s => s.id === activeShopId);
     if (!shop) return;
     const b = calcShopBalance(shop);
-    let lines = `Assalam-o-Alaikum *${shop.name}*,\nAapka mukammal khata hisaab:\n\n`;
+    let lines = `Assalam-o-Alaikum *${shop.name}*,\nHere is your account statement from Friends Electronic:\n\n`;
     shop.entries.slice().reverse().forEach((e, i) => {
-      const t = e.type === 'work' ? 'Repair (+)' : e.type === 'buy' ? 'Parts (-)' : e.type === 'cash_in' ? 'Wasool' : 'Paid';
+      const t = e.type === 'work' ? 'Repair (+)' : e.type === 'buy' ? 'Purchase (-)' : e.type === 'cash_in' ? 'Received' : 'Paid';
       lines += `${i+1}. ${e.date} | ${e.detail} [${t}]: Rs. ${e.amount}\n`;
     });
-    lines += `\n• Total Kaam (Lena +): Rs. ${b.work}\n`;
-    lines += `• Total Samaan (Dena -): Rs. ${b.buy}\n`;
-    if (b.cashIn) lines += `• Cash Wasool: Rs. ${b.cashIn}\n`;
-    if (b.cashOut) lines += `• Cash Ada: Rs. ${b.cashOut}\n`;
-    lines += `\n*Net Balance: ${b.net > 0 ? 'Aap ne Rs. ' + b.net + ' dene hain' : b.net < 0 ? 'Maine Rs. ' + Math.abs(b.net) + ' dene hain' : 'Hisaab Clear'}*\nShukriya!`;
-    window.open(`https://wa.me/${fmtPhone(shop.phone)}?text=${encodeURIComponent(lines)}`, '_blank');
+    lines += `\n• Total Repairs (+): Rs. ${b.work}\n`;
+    lines += `• Total Purchases (-): Rs. ${b.buy}\n`;
+    if (b.cashIn) lines += `• Cash Received: Rs. ${b.cashIn}\n`;
+    if (b.cashOut) lines += `• Cash Paid: Rs. ${b.cashOut}\n`;
+    lines += `\n*Net Balance: ${b.net > 0 ? 'Receivable Rs. ' + b.net : b.net < 0 ? 'Payable Rs. ' + Math.abs(b.net) : 'Settled (Rs. 0)'}*\nThank you!`;
+    openWhatsAppPrompt(shop.phone, lines);
   }
 
   // ===== BACKUP & RESTORE =====
@@ -700,7 +778,7 @@
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `repair-shop-backup-${today()}.json`;
+    a.download = `friends-electronic-backup-${today()}.json`;
     a.click();
   }
 
@@ -715,12 +793,12 @@
           db = data;
           saveDB();
           renderDashboard();
-          alert('Backup kamyabi se restore ho gaya!');
+          alert('Backup restored successfully!');
         } else {
-          alert('Ghalat backup file hai.');
+          alert('Invalid backup file.');
         }
       } catch {
-        alert('File read karne mein masla aaya.');
+        alert('Error reading backup file.');
       }
     };
     reader.readAsText(file);
