@@ -1,253 +1,143 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Friends Electronic</title>
 <style>
-:root{--p:#0f766e;--pd:#0d5e58;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--r:#dc2626;--g:#16a34a;--w:#d97706;--wa:#25D366;--b:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:var(--bg);color:var(--t);padding-bottom:78px}
-header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:11px 12px;position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:1rem}header small{display:block;font-size:.65rem;opacity:.9;font-weight:400}
-header button{background:rgba(255,255,255,.2);border:0;color:#fff;padding:6px 8px;border-radius:6px;font-size:.72rem;font-weight:700}
-.container{padding:12px;max-width:620px;margin:auto}.page{display:none}.page.active{display:block}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}.card h2{font-size:1rem;margin-bottom:10px;color:var(--pd)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid var(--b);border-radius:10px;padding:12px}.stat b{font-size:1.1rem}.stat span{display:block;font-size:.75rem;color:var(--m)}
-label{display:block;font-size:.8rem;color:var(--m);margin:8px 0 3px;font-weight:600}
-input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:.92rem;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{width:100%;padding:10px;border:0;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px;display:inline-flex;justify-content:center;gap:6px;text-decoration:none;font-size:.9rem}
-.bp{background:var(--p);color:#fff}.bg{background:var(--g);color:#fff}.br{background:var(--r);color:#fff}.bw{background:var(--w);color:#fff}.bwa{background:var(--wa);color:#fff}.bo{background:#e2e8f0;color:var(--t)}
-.sm{padding:6px 9px;font-size:.74rem;width:auto;margin:0}
-.item{border:1px solid var(--b);border-radius:10px;padding:11px;margin-bottom:10px;background:#f8fafc}
-.head{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.badge{font-size:.7rem;padding:2px 7px;border-radius:99px;font-weight:700}
-.bred{background:#fee2e2;color:var(--r)}.bgrn{background:#dcfce7;color:var(--g)}.bamb{background:#fef3c7;color:#b45309}.bblu{background:#dbeafe;color:#1d4ed8}
-.meta{font-size:.82rem;color:#334155;line-height:1.5}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:6px 0;z-index:99}
-nav button{background:none;border:0;color:var(--m);font-size:.65rem;font-weight:700;display:flex;flex-direction:column;align-items:center;padding:4px 6px}
-nav button.active{color:var(--p)}nav span{font-size:1.1rem}.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:flex;justify-content:center;align-items:flex-start;padding:14px;overflow:auto}
-.mcard{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:400px;text-align:center}
-.thumb{width:82px;height:82px;object-fit:cover;border-radius:8px;border:1px solid var(--b);cursor:pointer}
-.alert{background:#fef3c7;border:1px solid #f59e0b;padding:10px;border-radius:10px;margin-bottom:10px;font-size:.85rem}
-.bill{border:2px solid var(--p);border-radius:14px;overflow:hidden;text-align:left;background:#fff;margin-bottom:10px}
-.bill-h{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;text-align:center;padding:18px 12px}
-.bill-h h3{font-size:1.3rem}.bill-s{padding:12px 14px;border-bottom:1px solid var(--b)}
-.brow{display:flex;justify-content:space-between;font-size:.86rem;margin:5px 0;gap:10px}
-.wbox{background:#dcfce7;border-radius:10px;padding:10px;text-align:center}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--b);background:#fff;font-weight:700;color:var(--m)}
-.tabs button.active{background:var(--p);color:#fff}
-</style></head><body>
-<div id="pinScreen" class="modal hidden"><div class="mcard"><h2>🔒 PIN Likho</h2><input id="pinInput" type="password" inputmode="numeric" placeholder="4 number PIN" style="text-align:center;font-size:1.3rem;margin-top:12px"><button class="btn bp" onclick="checkPin()">Open</button></div></div>
-<header><h1>⚡ Friends Electronic<small>Advanced Electronics Solutions</small></h1><div><button onclick="openM('cardM')">💳 Card</button> <button onclick="openQR()">📱 QR</button> <button onclick="exportBackup()">☁️</button></div></header>
-<div class="container">
-<div id="page-home" class="page active">
-<div id="alertBox"></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><h2>Monthly Summary</h2><input type="month" id="dashMonth" style="width:auto" onchange="renderHome()"></div>
-<div class="stats"><div class="stat"><span>Total Income</span><b id="sInc">0</b></div><div class="stat"><span>Total Expenses</span><b id="sExp">0</b></div><div class="stat"><span>Net Profit</span><b id="sPro">0</b></div><div class="stat"><span>Customer Balance</span><b id="sPen">0</b></div></div>
-<button class="btn bwa" onclick="shareMonthly()">📤 Monthly Summary WhatsApp</button></div>
-<div class="card"><h2>⚡ Quick Earning</h2><div class="row"><div><label>Date</label><input type="date" id="qDate"></div><div><label>Amount</label><input type="number" id="qAmt"></div></div><label>Note</label><input id="qNote" placeholder="Jack / Wire / Fuse"><button class="btn bg" onclick="addQuick()">+ Save</button></div>
-<div class="card"><h2>Recent Quick Earnings</h2><div id="quickList"></div></div>
-<div class="card"><h2>Backup, Restore & PIN</h2><div class="row"><button class="btn bp sm" style="width:100%" onclick="exportBackup()">⬇️ Backup</button><label class="btn bo sm" style="width:100%;margin:0">⬆️ Restore<input type="file" accept=".json" hidden onchange="importBackup(event)"></label></div>
-<div class="row"><button class="btn bo sm" style="width:100%" onclick="setPin()">🔒 PIN Lagao / Change</button><button class="btn bo sm" style="width:100%" onclick="removePin()">PIN Band Karo</button></div></div>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:#fff;padding-bottom:75px}
+header{background:#000;border-bottom:2px solid #d4af37;padding:14px;direction:ltr}
+header h1{margin:0;color:#d4af37;font-size:24px}
+header p{margin:3px 0;color:#ddd;font-size:13px}
+.topbtns{float:right}
+button{background:#d4af37;color:#000;border:0;padding:9px 12px;border-radius:9px;font-weight:bold;margin:3px;cursor:pointer}
+button.dark{background:#333;color:#fff}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:9px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
+main{padding:14px}
+.card{background:#1d1d1d;border:1px solid #444;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:22px;color:#d4af37;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #d4af37;display:flex;direction:ltr}
+nav button{flex:1;background:none;color:#fff;font-size:12px;padding:10px 2px}
+nav button.active{color:#d4af37}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;padding:16px;z-index:9}
+.modalbox{background:#1d1d1d;border-radius:16px;padding:16px;max-width:520px;margin:auto}
+.biz{background:linear-gradient(145deg,#050505,#2a2105);border:2px solid #d4af37;border-radius:20px;padding:28px;text-align:center;direction:ltr}
+.biz h1{color:#d4af37;margin:5px}
+.biz a{color:#fff;text-decoration:none}
+.gold{color:#d4af37}
+[dir=rtl] .card,[dir=rtl] main{text-align:right}
+</style>
+</head>
+<body>
+
+<header>
+<div class="topbtns">
+<button onclick="setLang('en')">EN</button><button onclick="setLang('ur')">اردو</button>
+<button onclick="openModal('contactsModal')">📇</button>
+<button onclick="openModal('cardModal')">💳</button>
 </div>
+<h1>⚡ FRIENDS ELECTRONIC</h1>
+<p>Advanced Electronics Solutions</p>
+</header>
 
-<div id="page-repairs" class="page">
-<div class="card"><h2>🔍 Warranty Check</h2><input id="wCheck" placeholder="Customer ka phone number likho" oninput="renderWCheck()"><div id="wCheckList" style="margin-top:8px"></div></div>
-<div class="card"><h2>➕ New Customer Repair <small style="color:var(--m)">(Sab Optional)</small></h2>
-<div class="row"><div><label>Date</label><input type="date" id="cDate"></div><div><label>Customer Name</label><input id="cName"></div></div>
-<div class="row"><div><label>Phone</label><input type="tel" id="cPhone" placeholder="0300..."></div><div><label>Item</label><input id="cItem" placeholder="LED TV / Fridge / etc"></div></div>
-<label>Fault / Details</label><textarea id="cFault" rows="2" placeholder="Jo likhoge wahi warranty card par ayega"></textarea>
-<div class="row"><div><label>📸 Pehle ki Photo</label><label class="btn bo sm" style="width:100%;margin:0">Photo Lo<input type="file" accept="image/*" hidden onchange="loadPhoto(event,'before')"></label><div id="beforePrev"></div></div>
-<div><label>📸 Baad ki Photo</label><label class="btn bo sm" style="width:100%;margin:0">Photo Lo<input type="file" accept="image/*" hidden onchange="loadPhoto(event,'after')"></label><div id="afterPrev"></div></div></div>
-<div class="row"><div><label>Status</label><select id="cStatus"><option>Pending</option><option>Ready</option><option>Delivered</option></select></div>
-<div><label>Warranty</label><select id="cWar" onchange="toggleWar()"><option value="0">No Warranty</option><option value="7">7 Days</option><option value="15">15 Days</option><option value="30">1 Month</option><option value="60">2 Months</option><option value="90">3 Months</option><option value="180">6 Months</option><option value="365">1 Year</option><option value="custom">✏️ Custom</option></select><input type="number" id="cWarCustom" class="hidden" placeholder="Kitne din? e.g. 45" style="margin-top:6px"></div></div>
-<div class="row"><div><label>Part Use Kiya? (Stock se)</label><select id="cPart" onchange="calcPreview()"><option value="">Koi Part Nahi</option></select></div><div><label>Qty</label><input type="number" id="cPartQty" value="1" min="1" oninput="calcPreview()"></div></div>
-<div class="row"><div><label>Total Bill</label><input type="number" id="cTotal" oninput="calcPreview()"></div><div><label>Paid</label><input type="number" id="cPaid" oninput="calcPreview()"></div></div>
-<div class="meta" style="font-weight:700;margin-top:6px">Remaining: <span id="balPrev" style="color:var(--r)">Rs.0</span> | Aapka Profit: <span id="proPrev" style="color:var(--g)">Rs.0</span> <small>(sirf aapko)</small></div>
-<button class="btn bp" onclick="addCustomer()">Save Customer</button></div>
-<div class="card"><h2>Customer Records</h2><input id="cSearch" placeholder="🔍 Naam, phone, item, status..." oninput="renderCustomers()"><div id="custList" style="margin-top:10px"></div></div>
+<main id="main">
+<section id="home">
+<div class="grid">
+<div class="card"><span data-en="Total Repairs" data-ur="کل مرمت"></span><div class="big" id="tRep">0</div></div>
+<div class="card"><span data-en="Total Balance" data-ur="کل بقایا"></span><div class="big" id="tBal">0</div></div>
+<div class="card"><span data-en="Stock Items" data-ur="اسٹاک کی چیزیں"></span><div class="big" id="tStock">0</div></div>
+<div class="card"><span data-en="Expenses" data-ur="خرچہ"></span><div class="big" id="tExp">0</div></div>
 </div>
+</section>
 
-<div id="page-stock" class="page">
-<div class="card"><h2>📦 Naya Part Stock Me Add Karo</h2><label>Part Name</label><input id="stName" placeholder="LED Card"><div class="row"><div><label>Qty</label><input type="number" id="stQty"></div><div><label>Ek ki Price</label><input type="number" id="stPrice"></div></div><label>Kis Supplier Se Liya?</label><select id="stSupplier"><option value="">Select (Optional)</option></select><button class="btn bp" onclick="addStock()">+ Save Stock</button></div>
-<div class="card"><h2>Stock List</h2><div id="stockList"></div></div></div>
+<section id="repairs" style="display:none">
+<h2 data-en="New Customer Repair" data-ur="نیا کسٹمر مرمت"></h2>
+<select id="rCustomerSel" onchange="fillCustomer()"></select>
+<input id="rName" placeholder="Customer Name / کسٹمر کا نام">
+<input id="rShop" placeholder="Shop Name / دکان کا نام">
+<input id="rPhone" placeholder="Mobile Number">
+<input id="rItem" placeholder="Item / چیز">
+<input id="rBill" type="number" placeholder="Total Bill / کل بل">
+<input id="rPaid" type="number" placeholder="Paid / ادا شدہ">
+<input id="rWarranty" type="number" value="45" placeholder="Warranty Days">
+<button onclick="addRepair()" data-en="Save Repair" data-ur="مرمت محفوظ کرو"></button>
+<div id="repairList"></div>
+</section>
 
-<div id="page-exp" class="page">
-<div class="tabs"><button id="tabP" class="active" onclick="expTab(1)">🔧 Spare Parts</button><button id="tabO" onclick="expTab(0)">☕ Other</button></div>
-<div id="subP"><div class="card"><h2>Spare Part Expense</h2><div class="row"><div><label>Date</label><input type="date" id="pDate"></div><div><label>Price</label><input type="number" id="pPrice"></div></div><label>Detail</label><input id="pName"><button class="btn br" onclick="addExp('parts')">+ Save</button></div><div class="card"><h2>History</h2><div id="partsList"></div></div></div>
-<div id="subO" class="hidden"><div class="card"><h2>Other Expense</h2><div class="row"><div><label>Date</label><input type="date" id="oDate"></div><div><label>Amount</label><input type="number" id="oPrice"></div></div><label>Detail</label><input id="oName" placeholder="Tea / Rent / Bill"><button class="btn bw" onclick="addExp('other')">+ Save</button></div><div class="card"><h2>History</h2><div id="otherList"></div></div></div></div>
+<section id="stock" style="display:none">
+<h2 data-en="Stock" data-ur="اسٹاک"></h2>
+<select id="sSupplier"></select>
+<input id="sItem" placeholder="Item Name / چیز کا نام">
+<input id="sQty" type="number" placeholder="Quantity / تعداد">
+<input id="sPrice" type="number" placeholder="Price / قیمت">
+<button onclick="addStock()" data-en="Add Stock" data-ur="اسٹاک شامل کرو"></button>
+<div id="stockList"></div>
+</section>
 
-<div id="page-shops" class="page">
-<div id="shopsView"><div class="card"><h2>➕ Nayi Shop / Supplier</h2><div class="row"><div><label>Shop Name</label><input id="shName" placeholder="Kashmir Mobile"></div><div><label>Bande Ka Naam</label><input id="shPerson"></div></div>
-<div class="row"><div><label>Phone</label><input id="shPhone"></div><div><label>Address</label><input id="shAddr"></div></div>
-<label>Kya Milta Hai / Note</label><input id="shNote" placeholder="LED Card, Backlight..."><button class="btn bp" onclick="addShop()">+ Save Shop</button></div>
-<div class="card"><h2>Shops / Suppliers</h2><div id="shopsList"></div></div></div>
-<div id="shopDetail" class="hidden"><button class="btn bo sm" onclick="closeShop()">← Back</button>
-<div class="card" style="margin-top:10px"><div class="head"><h2 id="sdTitle" style="margin:0"></h2><span id="sdBadge" class="badge bgrn"></span></div><div class="meta" id="sdMeta"></div>
-<div class="row"><button class="btn bwa sm" style="width:100%" onclick="sendStatement()">📤 Statement Bhejo</button><button class="btn bo sm" style="width:100%" onclick="statementImage()">🖼️ Bill Image</button></div>
-<button class="btn bg" onclick="closeHisab()">✅ Hisab Band Karo (Baqaya Agay)</button></div>
-<div class="card"><h2>New Entry</h2><div class="row"><div><label>Date</label><input type="date" id="sdDate"></div><div><label>Type</label><select id="sdType"><option value="work">🔧 Maine Repair Kiya (+)</option><option value="buy">📦 Maine Saman Liya (-)</option><option value="cash_in">💵 Cash Mila</option><option value="cash_out">💵 Cash Diya</option></select></div></div>
-<label>Detail</label><input id="sdDetail"><label>Amount (Optional)</label><input type="number" id="sdAmt"><button class="btn bp" onclick="addEntry()">Save Entry</button></div>
-<div class="card"><h2>Current Hisab Entries</h2><div id="sdEntries"></div></div>
-<div class="card"><h2>📜 Purane Band Hisab</h2><div id="sdHistory"></div></div></div></div>
-</div>
+<section id="expenses" style="display:none">
+<h2 data-en="Expenses" data-ur="خرچہ"></h2>
+<select id="eSupplier"></select>
+<input id="eTitle" placeholder="Expense / خرچہ کس چیز کا">
+<input id="eAmount" type="number" placeholder="Amount / رقم">
+<button onclick="addExpense()" data-en="Add Expense" data-ur="خرچہ شامل کرو"></button>
+<div id="expenseList"></div>
+</section>
 
-<div id="cardM" class="modal hidden" onclick="if(event.target==this)closeM('cardM')"><div class="mcard"><div class="bill"><div class="bill-h"><h3>⚡ Friends Electronic</h3><div>Advanced Electronics Solutions</div><small>Repair • Service • Maintenance</small></div><div class="bill-s meta">📞 0340-1510236<br>📞 0343-5589417<br>📍 Mirpur Road, Main Bazaar, Gulpur</div></div>
-<button class="btn bwa" onclick="wa('',cardText())">💬 WhatsApp Card</button><a class="btn bo" target="_blank" href="https://maps.app.goo.gl/tgymgfTZqq93PdZ2A">🗺️ Location</a><button class="btn bo" onclick="closeM('cardM')">Close</button></div></div>
-<div id="qrM" class="modal hidden" onclick="if(event.target==this)closeM('qrM')"><div class="mcard"><h2>📱 EasyPaisa QR</h2><p class="meta">0343-5589417</p><img id="qrImg" style="width:100%;border-radius:10px;margin:10px 0" class="hidden"><div id="qrEmpty" class="meta" style="padding:20px;border:2px dashed #ccc;border-radius:10px;margin:10px 0">QR upload nahi hai</div>
-<label class="btn bg">📤 QR Upload<input type="file" accept="image/*" hidden onchange="uploadQR(event)"></label><button class="btn bwa" onclick="wa('','EasyPaisa: *0343-5589417*\n*Friends Electronic*')">💬 Number Bhejo</button><button class="btn bo" onclick="closeM('qrM')">Close</button></div></div>
-<div id="billM" class="modal hidden" onclick="if(event.target==this)closeM('billM')"><div class="mcard"><div id="billBox"></div>
-<label style="text-align:left"><input type="checkbox" id="showPartName" style="width:auto" onchange="openBill(activeBill.id)"> Bill me part ka naam dikhao (price nahi)</label>
-<button class="btn bwa" onclick="sendBillWA()">💬 WhatsApp Bill</button><button class="btn bp" onclick="shareBillImage()">🖼️ Bill + Photo Share / Download</button><button class="btn bo" onclick="closeM('billM')">Close</button></div></div>
-<div id="imgM" class="modal hidden" onclick="closeM('imgM')"><div class="mcard"><img id="bigImg" style="width:100%;border-radius:10px"></div></div>
+<section id="regular" style="display:none">
+<h2 data-en="Regular Customers" data-ur="مستقل کسٹمر"></h2>
+<input id="cName" placeholder="Name / نام">
+<input id="cShop" placeholder="Shop Name / دکان کا نام">
+<input id="cPhone" placeholder="Mobile Number">
+<button onclick="saveCustomer()" id="cBtn">➕ Add</button>
+<div id="customerList"></div>
+</section>
+</main>
 
 <nav>
-<button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
-<button onclick="showPage('repairs',this)"><span>🛠️</span>Repairs</button>
-<button onclick="showPage('stock',this)"><span>📦</span>Stock</button>
-<button onclick="showPage('exp',this)"><span>🔧</span>Expenses</button>
-<button onclick="showPage('shops',this)"><span>🏪</span>Shops</button></nav>
+<button onclick="showTab('home',this)" class="active">🏠<br>Home</button>
+<button onclick="showTab('repairs',this)">🔧<br>Repairs</button>
+<button onclick="showTab('stock',this)">📦<br>Stock</button>
+<button onclick="showTab('expenses',this)">💸<br>Expenses</button>
+<button onclick="showTab('regular',this)">👥<br>Regular</button>
+</nav>
+
+<div class="modal" id="contactsModal"><div class="modalbox">
+<h2>📇 Contacts</h2>
+<p>Saman Wali Shops / سامان والی دکانیں</p>
+<input id="pName" placeholder="Name / نام">
+<input id="pShop" placeholder="Shop Name / دکان کا نام">
+<input id="pPhone" placeholder="Mobile Number">
+<button onclick="saveSupplier()" id="pBtn">➕ Add Contact</button>
+<div id="supplierList"></div>
+<button class="dark" onclick="closeModal('contactsModal')">Close</button>
+</div></div>
+
+<div class="modal" id="cardModal"><div class="modalbox">
+<div class="biz">
+<div style="font-size:38px">⚡</div>
+<h1>FRIENDS ELECTRONIC</h1>
+<p class="gold">Advanced Electronics Solutions</p>
+<p>Repair • Service • Maintenance</p>
+<p><i>Service You Can Trust</i></p>
+<hr style="border-color:#d4af37">
+<p>📞 <a href="tel:03401510236">0340-1510236</a></p>
+<p>📞 <a href="tel:03435589417">0343-5589417</a></p>
+<p>📍 Main Bazaar, Mirpur Road, Gulpur</p>
+</div>
+<button onclick="window.open('https://maps.app.goo.gl/u2PK9QdzLG5ALtax7')">📍 Location</button>
+<button onclick="shareCard()">📲 WhatsApp</button>
+<button class="dark" onclick="closeModal('cardModal')">Close</button>
+</div></div>
+
+<div class="modal" id="billModal"><div class="modalbox">
+<button onclick="billLang='en';drawBill()">Bill: English</button>
+<button onclick="billLang='ur';drawBill()">Bill: اردو</button>
+<div id="billText" class="card"></div>
+<button onclick="shareBill()">📲 WhatsApp</button>
+<button class="dark" onclick="closeModal('billModal')">Close</button>
+</div></div>
 
 <script>
-const INFO={name:'Friends Electronic',p1:'0340-1510236',p2:'0343-5589417',addr:'Mirpur Road, Main Bazaar, Gulpur',map:'https://maps.app.goo.gl/tgymgfTZqq93PdZ2A'};
-const KEY='sam_repair_shop_db_v1';
-let db=JSON.parse(localStorage.getItem(KEY))||{quick:[],customers:[],parts:[],otherExpenses:[],shops:[]};
-db.otherExpenses=db.otherExpenses||[];db.stock=db.stock||[];db.lastBackup=db.lastBackup||'';
-db.shops.forEach(s=>{s.entries=s.entries||[];s.carry=s.carry||0;s.history=s.history||[];s.lastSent=s.lastSent||''});
-let activeShop=null,activeBill=null,tempPhoto={before:'',after:''};
-const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10),save=()=>localStorage.setItem(KEY,JSON.stringify(db));
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+ +n);return x.toISOString().slice(0,10)}
-function fmtWar(d){d=+d||0;if(!d)return'No Warranty';if(d%365==0)return d/365+' Year ('+d+' Days)';if(d%30==0)return d/30+' Month ('+d+' Days)';return d+' Days'}
-function phoneFmt(p){let c=(p||'').replace(/\D/g,'');if(c.startsWith('03'))c='92'+c.slice(1);return c}
-function wa(phone,msg){let i=prompt('WhatsApp number (khali chhoro to contact select karna):',phone||'');if(i===null)return;let p=phoneFmt(i);window.open((p?'https://wa.me/'+p:'https://wa.me/')+'?text='+encodeURIComponent(msg),'_blank')}
-function cardText(){return `*⚡ Friends Electronic*\nAdvanced Electronics Solutions\nRepair • Service • Maintenance\n\n📞 ${INFO.p1}\n📞 ${INFO.p2}\n📍 ${INFO.addr}\n🗺️ ${INFO.map}`}
-function openM(id){$(id).classList.remove('hidden')}function closeM(id){$(id).classList.add('hidden')}
-function showPage(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+n).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderAll()}
-// PIN
-function setPin(){let p=prompt('4 number ka PIN likho:');if(p&&p.length>=4){localStorage.setItem('fe_pin',p);alert('PIN lag gaya')}else if(p)alert('Kam se kam 4 number')}
-function removePin(){localStorage.removeItem('fe_pin');alert('PIN band ho gaya')}
-function checkPin(){if($('pinInput').value===localStorage.getItem('fe_pin'))closeM('pinScreen');else alert('Ghalat PIN')}
-if(localStorage.getItem('fe_pin'))openM('pinScreen');
-// QR
-function openQR(){let q=localStorage.getItem('fe_qr');$('qrImg').src=q||'';$('qrImg').classList.toggle('hidden',!q);$('qrEmpty').classList.toggle('hidden',!!q);openM('qrM')}
-function uploadQR(e){let r=new FileReader();r.onload=()=>{try{localStorage.setItem('fe_qr',r.result);openQR()}catch{alert('Photo bari hai')}};r.readAsDataURL(e.target.files[0])}
-// HOME
-function stats(m){let q=db.quick.filter(x=>x.date.startsWith(m)).reduce((s,x)=>s+ +x.amount,0),cp=db.customers.filter(x=>x.date.startsWith(m)).reduce((s,x)=>s+ +x.paid,0),pend=db.customers.reduce((s,x)=>s+Math.max(0,x.total-x.paid),0),p=db.parts.filter(x=>x.date.startsWith(m)).reduce((s,x)=>s+ +x.price,0),o=db.otherExpenses.filter(x=>x.date.startsWith(m)).reduce((s,x)=>s+ +x.price,0),work=0;db.shops.forEach(s=>s.entries.forEach(e=>{if(e.date.startsWith(m)&&e.type=='work')work+=+e.amount}));let inc=q+cp+work,exp=p+o;return{inc,exp,pro:inc-exp,pend,p,o}}
-function renderHome(){let m=$('dashMonth').value||today().slice(0,7),s=stats(m);$('sInc').textContent='Rs.'+s.inc.toLocaleString();$('sExp').textContent='Rs.'+s.exp.toLocaleString();$('sPro').textContent='Rs.'+s.pro.toLocaleString();$('sPen').textContent='Rs.'+s.pend.toLocaleString();
-let alerts=[],old=db.customers.filter(c=>c.status=='Pending'&&(Date.now()-new Date(c.date))/864e5>7).length,low=db.stock.filter(x=>x.qty<=1).length;
-if(old)alerts.push(`⚠️ ${old} item 7 din se pending hain`);if(low)alerts.push(`📦 ${low} part khatam hone wale hain`);
-if(!db.lastBackup||(Date.now()-new Date(db.lastBackup))/864e5>=7)alerts.push(`☁️ Backup le lo, 7 din ho gaye hain`);
-$('alertBox').innerHTML=alerts.length?`<div class="alert">${alerts.join('<br>')}</div>`:'';
-$('quickList').innerHTML=db.quick.slice(0,10).map(x=>`<div class="item head"><div><b>${esc(x.note)}</b><div class="meta">${x.date}</div></div><div><b style="color:var(--g)">Rs.${x.amount}</b> <button class="btn br sm" onclick="delQuick(${x.id})">✕</button></div></div>`).join('')||'<div class="meta">Kuch nahi hai</div>'}
-function addQuick(){let a=+$('qAmt').value||0,n=$('qNote').value.trim()||'Quick Job';if(!a&&!$('qNote').value.trim())return alert('Amount ya note likho');db.quick.unshift({id:Date.now(),date:$('qDate').value||today(),amount:a,note:n});save();$('qAmt').value=$('qNote').value='';renderHome()}
-function delQuick(id){if(confirm('Delete?')){db.quick=db.quick.filter(x=>x.id!=id);save();renderHome()}}
-function shareMonthly(){let m=$('dashMonth').value,s=stats(m);wa('',`*Friends Electronic - ${m}*\nIncome: Rs.${s.inc}\nParts: Rs.${s.p}\nOther: Rs.${s.o}\n*Profit: Rs.${s.pro}*\nCustomer Balance: Rs.${s.pend}`)}
-// PHOTO
-function loadPhoto(e,k){let f=e.target.files[0];if(!f)return;let img=new Image(),r=new FileReader();r.onload=()=>{img.onload=()=>{let c=document.createElement('canvas'),sc=Math.min(1,800/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);tempPhoto[k]=c.toDataURL('image/jpeg',.7);$(k+'Prev').innerHTML=`<img class="thumb" src="${tempPhoto[k]}">`};img.src=r.result};r.readAsDataURL(f)}
-function big(src){$('bigImg').src=src;openM('imgM')}
-// CUSTOMERS
-function toggleWar(){$('cWarCustom').classList.toggle('hidden',$('cWar').value!='custom')}
-function warDays(){return $('cWar').value=='custom'?+$('cWarCustom').value||0:+$('cWar').value||0}
-function partCost(){let p=db.stock.find(x=>x.id==$('cPart').value);return p?p.price*(+$('cPartQty').value||1):0}
-function calcPreview(){let t=+$('cTotal').value||0,p=+$('cPaid').value||0;$('balPrev').textContent='Rs.'+Math.max(0,t-p);$('proPrev').textContent='Rs.'+(t-partCost())}
-function renderPartOptions(){let v=$('cPart').value;$('cPart').innerHTML='<option value="">Koi Part Nahi</option>'+db.stock.map(x=>`<option value="${x.id}">${esc(x.name)} (${x.qty} piece)</option>`).join('');$('cPart').value=v;
-$('stSupplier').innerHTML='<option value="">Select (Optional)</option>'+db.shops.map(s=>`<option>${esc(s.name)}</option>`).join('')}
-function addCustomer(){let name=$('cName').value.trim(),item=$('cItem').value.trim();if(!name&&!item)return alert('Naam ya item me se ek likho');
-let part=db.stock.find(x=>x.id==$('cPart').value),qty=+$('cPartQty').value||1;
-if(part){if(part.qty<qty)return alert('Stock me sirf '+part.qty+' hai');part.qty-=qty}
-db.customers.unshift({id:Date.now(),date:$('cDate').value||today(),name:name||'Customer',phone:$('cPhone').value.trim(),item:item||'Item',fault:$('cFault').value.trim(),status:$('cStatus').value,warranty:warDays(),total:+$('cTotal').value||0,paid:+$('cPaid').value||0,before:tempPhoto.before,after:tempPhoto.after,partId:part?part.id:'',partName:part?part.name:'',partQty:part?qty:0,partCost:part?part.price*qty:0});
-save();['cName','cPhone','cItem','cFault','cTotal','cPaid','cWarCustom'].forEach(i=>$(i).value='');$('cWar').value='0';toggleWar();tempPhoto={before:'',after:''};$('beforePrev').innerHTML=$('afterPrev').innerHTML='';calcPreview();renderAll();alert('Save ho gaya')}
-function custCard(c){let rem=Math.max(0,c.total-c.paid),pro=c.total-(c.partCost||0);
-return `<div class="item"><div class="head"><b>${esc(c.name)} (${esc(c.item)})</b><span><span class="badge ${c.status=='Ready'?'bblu':c.status=='Delivered'?'bgrn':'bamb'}">${c.status}</span> <span class="badge ${rem?'bred':'bgrn'}">${c.total==0?'Rate Pending':rem?'Bal Rs.'+rem:'Paid'}</span></span></div>
-<div class="meta">📅 ${c.date} | 📞 ${esc(c.phone)||'-'} ${c.warranty?'| 🛡️ '+fmtWar(c.warranty):''}<br>${c.fault?'🔧 '+esc(c.fault)+'<br>':''}💰 Bill Rs.${c.total} | Paid Rs.${c.paid} | <b style="color:var(--g)">Profit Rs.${pro}</b>${c.partName?`<br>📦 Part: ${esc(c.partName)} x${c.partQty}`:''}</div>
-${c.before||c.after?`<div style="display:flex;gap:8px;margin-top:6px">${c.before?`<img class="thumb" src="${c.before}" onclick="big('${c.before}')">`:''}${c.after?`<img class="thumb" src="${c.after}" onclick="big('${c.after}')">`:''}</div>`:''}
-<div class="acts"><button class="btn bp sm" onclick="openBill(${c.id})">🧾 Bill/Warranty</button>
-${c.status=='Ready'?`<button class="btn bwa sm" onclick="readyMsg(${c.id})">📩 Ready Batao</button>`:''}
-${rem?`<button class="btn bo sm" onclick="remind(${c.id})">🔔 Remind</button>`:''}
-<button class="btn bw sm" onclick="editCust(${c.id})">✏️ Edit</button>
-${rem?`<button class="btn bg sm" onclick="markPaid(${c.id})">✓ Paid</button>`:''}
-<button class="btn br sm" onclick="delCust(${c.id})">Del</button></div></div>`}
-function renderCustomers(){let q=($('cSearch').value||'').toLowerCase(),f=db.customers.filter(c=>(c.name+c.phone+c.item+c.status).toLowerCase().includes(q));$('custList').innerHTML=f.map(custCard).join('')||'<div class="meta">Record nahi mila</div>'}
-function renderWCheck(){let q=$('wCheck').value.replace(/\D/g,'');if(q.length<4){$('wCheckList').innerHTML='';return}
-let f=db.customers.filter(c=>(c.phone||'').replace(/\D/g,'').includes(q));
-$('wCheckList').innerHTML=f.map(c=>{let till=c.warranty?addDays(c.date,c.warranty):'',valid=c.warranty&&today()<=till;return `<div class="item"><b>${esc(c.name)} - ${esc(c.item)}</b><div class="meta">${c.date} | ${fmtWar(c.warranty)} ${till?'| Till '+till:''}<br><b style="color:${valid?'var(--g)':'var(--r)'}">${c.warranty?(valid?'✅ Warranty Chal Rahi Hai':'❌ Warranty Khatam'):'No Warranty'}</b></div><button class="btn bp sm" onclick="openBill(${c.id})">Card Dekho</button></div>`}).join('')||'<div class="meta">Is number ka record nahi</div>'}
-function readyMsg(id){let c=db.customers.find(x=>x.id==id),rem=Math.max(0,c.total-c.paid);wa(c.phone,`Assalam-o-Alaikum *${c.name}*,\nAapka *${c.item}* ready hai ✅\nTotal Bill: Rs.${c.total}\nBaqaya: Rs.${rem}\nDukaan se le jayen.\n*Friends Electronic*\n${INFO.addr}`)}
-function remind(id){let c=db.customers.find(x=>x.id==id),rem=Math.max(0,c.total-c.paid);wa(c.phone,`Assalam-o-Alaikum ${c.name},\n*${c.item}* ka baqaya *Rs.${rem}* hai.\nEasyPaisa: *${INFO.p2}*\n*Friends Electronic*`)}
-function editCust(id){let c=db.customers.find(x=>x.id==id),s=prompt('Status: Pending / Ready / Delivered',c.status);if(s===null)return;let t=prompt('Total Bill',c.total);if(t===null)return;let p=prompt('Paid',c.paid);if(p===null)return;let w=prompt('Warranty din (0 = nahi)',c.warranty||0);if(w===null)return;c.status=s;c.total=+t||0;c.paid=+p||0;c.warranty=+w||0;save();renderAll()}
-function markPaid(id){let c=db.customers.find(x=>x.id==id);c.paid=c.total;c.status='Delivered';save();renderAll()}
-function delCust(id){if(!confirm('Delete? Part stock me wapas chala jayega.'))return;let c=db.customers.find(x=>x.id==id),p=db.stock.find(x=>x.id==c.partId);if(p)p.qty+=c.partQty||0;db.customers=db.customers.filter(x=>x.id!=id);save();renderAll()}
-// BILL
-function billHTML(c){let rem=Math.max(0,c.total-c.paid),show=$('showPartName')&&$('showPartName').checked;
-return `<div class="bill"><div class="bill-h"><h3>⚡ Friends Electronic</h3><div>Advanced Electronics Solutions</div><small>Repair • Service • Maintenance<br>${INFO.addr}<br>${INFO.p1} | ${INFO.p2}</small></div>
-<div class="bill-s" style="text-align:center;font-weight:800;color:var(--pd)">OFFICIAL RECEIPT & WARRANTY CARD</div>
-<div class="bill-s"><div class="brow"><span>Date</span><b>${c.date}</b></div><div class="brow"><span>Customer</span><b>${esc(c.name)}</b></div><div class="brow"><span>Item</span><b>${esc(c.item)}</b></div><div class="brow"><span>Status</span><b>${c.status}</b></div></div>
-${c.fault||(show&&c.partName)?`<div class="bill-s"><b>📋 Details</b><div class="meta">${esc(c.fault)}${show&&c.partName?'<br>Part Change: '+esc(c.partName):''}</div></div>`:''}
-<div class="bill-s"><div class="wbox"><b>🛡️ WARRANTY</b><div style="font-size:1.05rem;font-weight:800">${fmtWar(c.warranty)}</div>${c.warranty?`<small>Valid Till: ${addDays(c.date,c.warranty)}</small>`:''}</div></div>
-<div class="bill-s"><div class="brow"><span>Total Bill</span><b>Rs.${c.total}</b></div><div class="brow"><span>Paid</span><b>Rs.${c.paid}</b></div><div class="brow" style="color:${rem?'var(--r)':'var(--g)'}"><span>Balance</span><b>Rs.${rem} ${rem?'':'✅'}</b></div></div>
-<div class="bill-s meta" style="text-align:center">Note: Warranty sirf upar likhe fault par hai.<br><b>Thank You For Trusting Us!</b></div></div>`}
-function openBill(id){activeBill=db.customers.find(x=>x.id==id);if(!activeBill)return;$('billBox').innerHTML=billHTML(activeBill);openM('billM')}
-function billText(c){let rem=Math.max(0,c.total-c.paid);return `Assalam-o-Alaikum *${c.name}*,\n*OFFICIAL RECEIPT & WARRANTY CARD*\n*Friends Electronic*\nAdvanced Electronics Solutions\n\nDate: ${c.date}\nItem: ${c.item}\n${c.fault?'Details: '+c.fault+'\n':''}Warranty: *${fmtWar(c.warranty)}*${c.warranty?' (Till '+addDays(c.date,c.warranty)+')':''}\nTotal: Rs.${c.total}\nPaid: Rs.${c.paid}\n*Balance: Rs.${rem}*\n\n📍 ${INFO.addr}\n📞 ${INFO.p1}`}
-function sendBillWA(){wa(activeBill.phone,billText(activeBill))}
-async function shareBillImage(){let c=activeBill,rem=Math.max(0,c.total-c.paid),cv=document.createElement('canvas');cv.width=640;cv.height=760;let x=cv.getContext('2d');
-x.fillStyle='#fff';x.fillRect(0,0,640,760);x.fillStyle='#0f766e';x.fillRect(0,0,640,150);x.fillStyle='#fff';x.textAlign='center';
-x.font='bold 32px sans-serif';x.fillText('Friends Electronic',320,55);x.font='19px sans-serif';x.fillText('Advanced Electronics Solutions',320,85);x.font='16px sans-serif';x.fillText('Repair • Service • Maintenance',320,112);x.fillText(INFO.addr,320,136);
-x.fillStyle='#0f172a';x.font='bold 21px sans-serif';x.fillText('OFFICIAL RECEIPT & WARRANTY CARD',320,190);x.textAlign='left';x.font='19px sans-serif';
-let rows=[['Date',c.date],['Customer',c.name],['Item',c.item],['Details',c.fault||'-'],['Warranty',fmtWar(c.warranty)+(c.warranty?' Till '+addDays(c.date,c.warranty):'')],['Total Bill','Rs.'+c.total],['Paid','Rs.'+c.paid],['Balance','Rs.'+rem]],y=240;
-rows.forEach(r=>{x.fillStyle='#64748b';x.fillText(r[0],45,y);x.fillStyle='#0f172a';x.textAlign='right';x.fillText(String(r[1]).slice(0,38),595,y);x.textAlign='left';y+=42});
-x.textAlign='center';x.fillStyle='#64748b';x.font='16px sans-serif';x.fillText('Thank You For Trusting Us!',320,720);
-cv.toBlob(async b=>{let f=new File([b],'Friends-Electronic-Bill.png',{type:'image/png'});
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:billText(c)});return}catch{}}
-let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();alert('Bill image download ho gayi, WhatsApp par photo ke sath bhej do')})}
-// STOCK
-function addStock(){let n=$('stName').value.trim();if(!n)return alert('Part name likho');db.stock.unshift({id:Date.now(),name:n,qty:+$('stQty').value||0,price:+$('stPrice').value||0,supplier:$('stSupplier').value});save();$('stName').value=$('stQty').value=$('stPrice').value='';renderAll()}
-function renderStock(){$('stockList').innerHTML=db.stock.map(x=>`<div class="item head"><div><b>${esc(x.name)}</b><div class="meta">Rs.${x.price} ${x.supplier?'| '+esc(x.supplier):''}</div></div><div><span class="badge ${x.qty==0?'bred':x.qty==1?'bamb':'bgrn'}">${x.qty==0?'🔴 Khatam':x.qty+' piece'+(x.qty==1?' ⚠️':'')}</span>
-<button class="btn bo sm" onclick="stockQty(${x.id},1)">+</button><button class="btn bo sm" onclick="stockQty(${x.id},-1)">-</button><button class="btn bw sm" onclick="editStock(${x.id})">✏️</button><button class="btn br sm" onclick="delStock(${x.id})">✕</button></div></div>`).join('')||'<div class="meta">Stock khali hai</div>'}
-function stockQty(id,d){let x=db.stock.find(s=>s.id==id);x.qty=Math.max(0,x.qty+d);save();renderAll()}
-function editStock(id){let x=db.stock.find(s=>s.id==id),n=prompt('Part Name',x.name);if(n===null)return;let q=prompt('Qty',x.qty);if(q===null)return;let p=prompt('Price',x.price);if(p===null)return;x.name=n;x.qty=+q||0;x.price=+p||0;save();renderAll()}
-function delStock(id){if(confirm('Delete?')){db.stock=db.stock.filter(x=>x.id!=id);save();renderAll()}}
-// EXPENSES
-function expTab(p){$('subP').classList.toggle('hidden',!p);$('subO').classList.toggle('hidden',!!p);$('tabP').classList.toggle('active',!!p);$('tabO').classList.toggle('active',!p)}
-function addExp(k){let pre=k=='parts'?'p':'o',n=$(pre+'Name').value.trim();if(!n)return alert('Detail likho');let arr=k=='parts'?db.parts:db.otherExpenses;arr.unshift({id:Date.now(),date:$(pre+'Date').value||today(),name:n,price:+$(pre+'Price').value||0});save();$(pre+'Name').value=$(pre+'Price').value='';renderExp()}
-function renderExp(){let mk=(arr,k)=>arr.map(x=>`<div class="item head"><div><b>${esc(x.name)}</b><div class="meta">${x.date}</div></div><div><b style="color:var(--r)">Rs.${x.price}</b> <button class="btn br sm" onclick="delExp('${k}',${x.id})">✕</button></div></div>`).join('')||'<div class="meta">Kuch nahi</div>';
-$('partsList').innerHTML=mk(db.parts,'parts');$('otherList').innerHTML=mk(db.otherExpenses,'other')}
-function delExp(k,id){if(!confirm('Delete?'))return;if(k=='parts')db.parts=db.parts.filter(x=>x.id!=id);else db.otherExpenses=db.otherExpenses.filter(x=>x.id!=id);save();renderExp();renderHome()}
-// SHOPS
-function addShop(){let n=$('shName').value.trim();if(!n)return alert('Shop name likho');db.shops.push({id:Date.now(),name:n,person:$('shPerson').value.trim(),phone:$('shPhone').value.trim(),addr:$('shAddr').value.trim(),note:$('shNote').value.trim(),entries:[],carry:0,history:[],lastSent:''});save();['shName','shPerson','shPhone','shAddr','shNote'].forEach(i=>$(i).value='');renderAll()}
-function shopNet(s,entries){entries=entries||s.entries;let work=0,buy=0,ci=0,co=0;entries.forEach(e=>{let a=+e.amount||0;if(e.type=='work')work+=a;if(e.type=='buy')buy+=a;if(e.type=='cash_in')ci+=a;if(e.type=='cash_out')co+=a});return{work,buy,ci,co,net:(s.carry||0)+work-buy-ci+co}}
-function renderShops(){$('shopsList').innerHTML=db.shops.map(s=>{let b=shopNet(s);return `<div class="item" onclick="openShop(${s.id})" style="cursor:pointer"><div class="head"><b>🏪 ${esc(s.name)}</b><span class="badge ${b.net>=0?'bgrn':'bred'}">${b.net>0?'Lene Hain Rs.'+b.net:b.net<0?'Dene Hain Rs.'+Math.abs(b.net):'Settled'}</span></div><div class="meta">${esc(s.person)} ${s.phone?'| 📞 '+esc(s.phone):''}<br>${esc(s.note)}</div>
-<div class="acts">${s.phone?`<a class="btn bo sm" href="tel:${esc(s.phone)}" onclick="event.stopPropagation()">📞 Call</a><button class="btn bwa sm" onclick="event.stopPropagation();wa('${esc(s.phone)}','Assalam-o-Alaikum')">💬 WhatsApp</button>`:''}</div></div>`}).join('')||'<div class="meta">Shop add karo</div>'}
-function openShop(id){activeShop=db.shops.find(s=>s.id==id);$('shopsView').classList.add('hidden');$('shopDetail').classList.remove('hidden');renderShopDetail()}
-function closeShop(){activeShop=null;$('shopDetail').classList.add('hidden');$('shopsView').classList.remove('hidden');renderShops()}
-function addEntry(){let d=$('sdDetail').value.trim();if(!d)return alert('Detail likho');activeShop.entries.unshift({id:Date.now(),date:$('sdDate').value||today(),type:$('sdType').value,detail:d,amount:+$('sdAmt').value||0});save();$('sdDetail').value=$('sdAmt').value='';renderShopDetail()}
-function renderShopDetail(){let s=activeShop;if(!s)return;let b=shopNet(s);$('sdTitle').textContent='🏪 '+s.name;
-$('sdBadge').textContent=b.net>0?'Lene Hain Rs.'+b.net:b.net<0?'Dene Hain Rs.'+Math.abs(b.net):'Settled';$('sdBadge').className='badge '+(b.net>=0?'bgrn':'bred');
-$('sdMeta').innerHTML=`${esc(s.person)} ${s.phone?'| 📞 '+esc(s.phone):''} ${s.addr?'<br>📍 '+esc(s.addr):''} ${s.note?'<br>'+esc(s.note):''}<br>Pichla Baqaya: <b>Rs.${s.carry||0}</b> | Kaam: Rs.${b.work} | Saman: Rs.${b.buy} | Cash Mila: Rs.${b.ci} | Cash Diya: Rs.${b.co}`;
-let tn={work:'🔧 Repair (+)',buy:'📦 Saman (-)',cash_in:'💵 Cash Mila',cash_out:'💵 Cash Diya'};
-$('sdEntries').innerHTML=s.entries.map(e=>`<div class="item head"><div><b>${esc(e.detail)}</b><div class="meta">${e.date} • ${tn[e.type]}</div></div><div><b>Rs.${e.amount}</b> <button class="btn bw sm" onclick="editEntry(${e.id})">✏️</button><button class="btn br sm" onclick="delEntry(${e.id})">✕</button></div></div>`).join('')||'<div class="meta">Entry nahi hai</div>';
-$('sdHistory').innerHTML=(s.history||[]).map((h,i)=>`<div class="item"><b>${h.date} ko hisab band</b><div class="meta">Baqaya: Rs.${h.balance} | Entries: ${h.entries.length}</div>${i==s.history.length-1?'<button class="btn bo sm" onclick="reopenHisab()">↩️ Wapas Kholo</button>':''}</div>`).join('')||'<div class="meta">Purana hisab nahi</div>'}
-function editEntry(id){let e=activeShop.entries.find(x=>x.id==id),d=prompt('Detail',e.detail);if(d===null)return;let a=prompt('Amount',e.amount);if(a===null)return;e.detail=d;e.amount=+a||0;save();renderShopDetail()}
-function delEntry(id){if(confirm('Delete?')){activeShop.entries=activeShop.entries.filter(x=>x.id!=id);save();renderShopDetail()}}
-function statementData(){let s=activeShop,mode=prompt('Statement konsa bhejna hai?\n1 = Pichli dafa se ab tak\n2 = Is mahine ka\n3 = Apni date se date tak\n4 = Sara current hisab','1');if(mode===null)return null;
-let entries=[...s.entries].reverse(),label='Current Hisab';
-if(mode=='1'&&s.lastSent){entries=entries.filter(e=>e.date>s.lastSent);label=s.lastSent+' ke baad se ab tak'}
-if(mode=='2'){let m=today().slice(0,7);entries=entries.filter(e=>e.date.startsWith(m));label='Mahina '+m}
-if(mode=='3'){let f=prompt('Kis date se? YYYY-MM-DD',today().slice(0,8)+'01');if(!f)return null;let t=prompt('Kis date tak? YYYY-MM-DD',today());if(!t)return null;entries=entries.filter(e=>e.date>=f&&e.date<=t);label=f+' se '+t+' tak'}
-return{entries,label}}
-function statementText(data){let s=activeShop,b=shopNet(s,data.entries),work=data.entries.filter(e=>e.type=='work'),buy=data.entries.filter(e=>e.type=='buy'),cash=data.entries.filter(e=>e.type.startsWith('cash'));
-let line=e=>`${e.date} - ${e.detail}: Rs.${e.amount}`;
-return `*⚡ Friends Electronic*\nAdvanced Electronics Solutions\n\n*ACCOUNT STATEMENT*\nShop: *${s.name}*\n${data.label}\n\n*🔧 MAINE REPAIR KIYA*\n${work.map(line).join('\n')||'-'}\n*Total Kaam: Rs.${b.work}*\n\n*📦 MAINE SAMAN LIYA*\n${buy.map(line).join('\n')||'-'}\n*Total Saman: Rs.${b.buy}*\n\n💵 Cash Mila: Rs.${b.ci}\n💵 Cash Diya: Rs.${b.co}\nPichla Baqaya: Rs.${s.carry||0}\n\n*FINAL: ${b.net>0?s.name+' ne mujhe dene hain Rs.'+b.net:b.net<0?'Maine '+s.name+' ko dene hain Rs.'+Math.abs(b.net):'Hisab Settled Rs.0'}*\n\n*Friends Electronic*`}
-function sendStatement(){let d=statementData();if(!d)return;activeShop.lastSent=today();save();wa(activeShop.phone,statementText(d));renderShopDetail()}
-function statementImage(){let d=statementData();if(!d)return;let txt=statementText(d).replace(/\*/g,''),lines=txt.split('\n'),cv=document.createElement('canvas');cv.width=640;cv.height=Math.max(700,lines.length*30+180);let x=cv.getContext('2d');
-x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#0f766e';x.fillRect(0,0,640,110);x.fillStyle='#fff';x.textAlign='center';x.font='bold 30px sans-serif';x.fillText('Friends Electronic',320,48);x.font='17px sans-serif';x.fillText('Advanced Electronics Solutions',320,78);
-x.fillStyle='#0f172a';x.textAlign='left';x.font='18px sans-serif';let y=150;lines.slice(3).forEach(l=>{x.fillText(l.slice(0,55),40,y);y+=30});
-cv.toBlob(async b=>{let f=new File([b],'Statement.png',{type:'image/png'});activeShop.lastSent=today();save();
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch{}}
-let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Statement.png';a.click()})}
-function closeHisab(){let s=activeShop,b=shopNet(s);if(!confirm(`Aaj hisab band kar dun?\nBaqaya Rs.${b.net} agle hisab me chala jayega.\nPurani entries band ho jayengi, delete nahi hongi.`))return;
-s.history=s.history||[];s.history.push({date:today(),balance:b.net,carryBefore:s.carry||0,entries:[...s.entries]});s.carry=b.net;s.entries=[];save();renderShopDetail();alert('Hisab band ho gaya. Baqaya Rs.'+b.net)}
-function reopenHisab(){let s=activeShop,h=s.history.pop();if(!h)return;s.entries=h.entries;s.carry=h.carryBefore||0;save();renderShopDetail()}
-// BACKUP
-function exportBackup(){db.lastBackup=today();save();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='friends-electronic-backup-'+today()+'.json';a.click();renderHome()}
-function importBackup(e){let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(d.customers&&d.shops){db=d;db.stock=db.stock||[];db.otherExpenses=db.otherExpenses||[];db.shops.forEach(s=>{s.carry=s.carry||0;s.history=s.history||[]});save();renderAll();alert('Backup wapas aa gaya')}else alert('Galat file')}catch{alert('File nahi parhi gayi')}};r.readAsText(e.target.files[0])}
-function renderAll(){renderPartOptions();renderHome();renderCustomers();renderStock();renderExp();renderShops();if(activeShop)renderShopDetail()}
-$('dashMonth').value=today().slice(0,7);['qDate','cDate','pDate','oDate','sdDate'].forEach(i=>$(i).value=today());renderAll();
-</script></body></html>
+let db=JSON
