@@ -34,7 +34,7 @@ input,select{width:100%;padding:9px 10px;margin-top:4px;border:1px solid #d1d5db
 .tab{display:none}.tab.active{display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 2px;z-index:20}
 .nav button{background:none;border:none;font-size:11px;color:var(--muted);font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
-.nav button .ico{font-size:17px}.nav http://button.active{color:var(--primary)}
+.nav button .ico{font-size:17px}.nav button.active{color:var(--primary)}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}.modal{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:400px;max-height:92vh;overflow-y:auto}
 .modal h3{margin-bottom:8px;color:var(--primary)}.modal p{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5}
@@ -312,97 +312,97 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const COLS = ['earnings','repairs','stock','expenses','ledger','sales','purchases','suppliers','partners','partnerEntries'];
-let data = {}; http://COLS.forEach(c=>data[c]=[]);
+let data = {}; COLS.forEach(c=>data[c]=[]);
 let unsubs = [], syncOk = false, openPartnerId = null;
-let savedQR = http://JSON.parse(localStorage.getItem('fe_qr') || 'null');
-let lang = http://localStorage.getItem('fe_lang') || 'en';
+let savedQR = JSON.parse(localStorage.getItem('fe_qr') || 'null');
+let lang = localStorage.getItem('fe_lang') || 'en';
 
 const dict = {
   en:{subtitle:"Advanced Electronics Solutions",netProfit:"Net Profit (All Time)",udhaarBal:"Udhaar Balance",activeRepairs:"Active Repairs",lowStock:"Low Stock Items",monthlyWA:"📲 Monthly Summary WhatsApp",quickEarning:"⚡ Quick Earning",date:"Date",amount:"Amount (Rs.)",note:"Note",mode:"Payment Mode",save:"+ Save",recentEarnings:"Recent Earnings",addRepair:"🛠️ Add Repair Job",custName:"Customer Name",phone:"Phone (03...)",device:"Device / Fault",bill:"Bill (Rs.)",partsCost:"Parts Cost (Rs.)",warranty:"Warranty",saveRepair:"+ Save Repair",repairsList:"Repair Records",addStock:"📦 Add Spare Part",itemName:"Part / Item Name",qty:"Quantity",price:"Price (Rs.)",saveStock:"+ Save Part",stockList:"Inventory (Red = Low Stock ≤ 3)",addLedger:"👥 Udhaar Ledger",partyName:"Name / Shop",type:"Type",saveLedger:"+ Save Entry",ledgerList:"Ledger Entries",addExpense:"🔧 Add Expense",saveExpense:"+ Save Expense",expensesList:"Shop Expenses",navHome:"Home",navRepairs:"Repairs",navStock:"Stock",navLedger:"Udhaar",navMore:"More",empty:"No records yet.",btn:"اردو"},
   ur:{subtitle:"ایڈوانسڈ الیکٹرانکس سلوشنز",netProfit:"خالص منافع (کل)",udhaarBal:"ادھار بیلنس",activeRepairs:"چلتے ہوئے ریپیئر",lowStock:"کم اسٹاک آئٹم",monthlyWA:"📲 ماہانہ خلاصہ واٹس ایپ",quickEarning:"⚡ فوری آمدن",date:"تاریخ",amount:"رقم (روپے)",note:"تفصیل",mode:"ادائیگی کا طریقہ",save:"+ محفوظ کریں",recentEarnings:"حالیہ آمدن",addRepair:"🛠️ ریپیئر جاب شامل کریں",custName:"کسٹمر کا نام",phone:"فون نمبر (03...)",device:"آلہ / فالٹ",bill:"بل (روپے)",partsCost:"پارٹس لاگت (روپے)",warranty:"وارنٹی",saveRepair:"+ ریپیئر محفوظ کریں",repairsList:"ریپیئر ریکارڈز",addStock:"📦 اسپیئر پارٹ شامل کریں",itemName:"پارٹ / آئٹم کا نام",qty:"تعداد",price:"قیمت (روپے)",saveStock:"+ پارٹ محفوظ کریں",stockList:"اسٹاک (سرخ = کم اسٹاک ≤ 3)",addLedger:"👥 ادھار کھاتہ",partyName:"نام / دکان",type:"قسم",saveLedger:"+ کھاتہ محفوظ کریں",ledgerList:"ادھار ریکارڈز",addExpense:"🔧 خرچ شامل کریں",saveExpense:"+ خرچ محفوظ کریں",expensesList:"دکان کے اخراجات",navHome:"ہوم",navRepairs:"ریپیئرنگ",navStock:"اسٹاک",navLedger:"ادھار",navMore:"مزید",empty:"ابھی کوئی ریکارڈ نہیں ہے۔",btn:"EN"}
 };
 
-const $ = id => http://document.getElementById(id);
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => Number(v) || 0;
 const rs = v => 'Rs. ' + num(v).toLocaleString();
-const todayStr = () => { const d=new Date(); return http://d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-const sum = (arr,f) => http://arr.reduce((a,b)=>a+f(b),0);
+const todayStr = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const sum = (arr,f) => arr.reduce((a,b)=>a+f(b),0);
 
 function applyLang(){
-  http://document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(dict[lang][k]) http://el.textContent=dict[lang][k]; });
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(dict[lang][k]) el.textContent=dict[lang][k]; });
   $('langBtn').textContent = dict[lang].btn;
-  http://document.documentElement.dir = lang==='ur' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang==='ur' ? 'rtl' : 'ltr';
   renderAll(); renderQR();
 }
-http://window.toggleLang = () => { lang = lang==='en'?'ur':'en'; http://localStorage.setItem('fe_lang',lang); applyLang(); };
-http://window.switchTab = (name,btn) => {
-  http://document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
+window.toggleLang = () => { lang = lang==='en'?'ur':'en'; localStorage.setItem('fe_lang',lang); applyLang(); };
+window.switchTab = (name,btn) => {
+  document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
   $('tab-'+name).classList.add('active');
-  http://document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  http://btn.classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
 };
-http://window.showMore = (name,btn) => {
-  http://document.querySelectorAll('.more-page').forEach(p=>p.style.display='none');
+window.showMore = (name,btn) => {
+  document.querySelectorAll('.more-page').forEach(p=>p.style.display='none');
   $('more-'+name).style.display='block';
-  http://document.querySelectorAll('#moreChips .chip').forEach(b=>b.classList.remove('active'));
-  http://btn.classList.add('active');
+  document.querySelectorAll('#moreChips .chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
   if(name==='reports') buildReport();
 };
-http://window.closeModal = id => $(id).classList.remove('open');
+window.closeModal = id => $(id).classList.remove('open');
 
 function setSync(state,text){
   $('syncDot').className = 'dot' + (state==='on'?' on':state==='err'?' err':'');
   $('syncText').textContent = text;
   syncOk = state==='on';
 }
-http://window.openCloud = () => {
+window.openCloud = () => {
   $('cloudMsg').textContent = syncOk ? '✅ Firebase Cloud Auto-Sync ON hai! Data real-time sync ho raha hai.' : '⚠️ Cloud connect nahi hai. Internet check karein.';
   $('cloudModal').classList.add('open');
 };
 
 function renderQR(){
-  if(savedQR && http://savedQR.img){
+  if(savedQR && savedQR.img){
     $('qrArea').innerHTML = '<img src="'+esc(savedQR.img)+'" alt="QR" style="max-width:220px;width:100%;border-radius:10px;border:2px solid #065f46">';
-    $('qrNoteShow').textContent = http://savedQR.note || '';
-    $('qrNote').value = http://savedQR.note || '';
+    $('qrNoteShow').textContent = savedQR.note || '';
+    $('qrNote').value = savedQR.note || '';
   } else {
     $('qrArea').innerHTML = '<p style="font-size:13px;color:#6b7280">No QR code saved yet.</p>';
     $('qrNoteShow').textContent = '';
   }
 }
-http://window.openQR = () => { renderQR(); $('qrModal').classList.add('open'); };
-http://window.saveQR = async () => {
+window.openQR = () => { renderQR(); $('qrModal').classList.add('open'); };
+window.saveQR = async () => {
   const file = $('qrFile').files && $('qrFile').files[0];
   const note = $('qrNote').value.trim();
   try{
     if(file){
-      const dataUrl = await new Promise((res,rej)=>{ const r=new FileReader(); http://r.onload=e=>res(e.target.result); http://r.onerror=rej; http://r.readAsDataURL(file); });
-      const img = await new Promise((res,rej)=>{ const i=new Image(); http://i.onload=()=>res(i); http://i.onerror=rej; http://i.src=dataUrl; });
-      const canvas = http://document.createElement('canvas');
-      const scale = http://Math.min(1, 500/img.width);
-      http://canvas.width = http://Math.round(img.width_scale); http://canvas.height = http://Math.round(img.height_scale);
-      http://canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      const payload = { img: http://canvas.toDataURL('image/jpeg',0.8), note, updatedAt: http://Date.now() };
+      const dataUrl = await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.onerror=rej; r.readAsDataURL(file); });
+      const img = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=dataUrl; });
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 500/img.width);
+      canvas.width = Math.round(img.width_scale); canvas.height = Math.round(img.height_scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const payload = { img: canvas.toDataURL('image/jpeg',0.8), note, updatedAt: Date.now() };
       await setDoc(doc(db,'settings','easypaisa_qr'), payload);
-      savedQR = payload; http://localStorage.setItem('fe_qr', http://JSON.stringify(payload));
+      savedQR = payload; localStorage.setItem('fe_qr', JSON.stringify(payload));
       $('qrFile').value=''; renderQR(); alert('✅ QR Cloud par save ho gaya!');
-    } else if(savedQR && http://savedQR.img){
-      const payload = { ...savedQR, note, updatedAt: http://Date.now() };
+    } else if(savedQR && savedQR.img){
+      const payload = { ...savedQR, note, updatedAt: Date.now() };
       await setDoc(doc(db,'settings','easypaisa_qr'), payload);
-      savedQR = payload; http://localStorage.setItem('fe_qr', http://JSON.stringify(payload));
+      savedQR = payload; localStorage.setItem('fe_qr', JSON.stringify(payload));
       renderQR(); alert('✅ QR Note update ho gaya!');
     } else alert('Pehle QR photo select karein!');
-  }catch(e){ http://console.error(e); alert('❌ QR save nahi hua. Internet check karein.'); }
+  }catch(e){ console.error(e); alert('❌ QR save nahi hua. Internet check karein.'); }
 };
 
 function profitCalc(from,to){
   const inR = d => (!from || d>=from) && (!to || d<=to);
   const earn = sum(data.earnings.filter(e=>inR(e.date||'')), e=>num(e.amount));
-  const rep = http://data.repairs.filter(r=>r.status==='Delivered' && inR(r.deliveredAt || http://r.date || ''));
+  const rep = data.repairs.filter(r=>r.status==='Delivered' && inR(r.deliveredAt || r.date || ''));
   const repBill = sum(rep, r=>num(r.bill));
   const repParts = sum(rep, r=>num(r.partsCost));
-  const sales = http://data.sales.filter(s=>inR(s.date||''));
+  const sales = data.sales.filter(s=>inR(s.date||''));
   const saleTotal = sum(sales, s=>num(s.total));
   const saleCost = sum(sales, s=>num(s.costTotal));
   const exp = sum(data.expenses.filter(e=>inR(e.date||'')), e=>num(e.amount));
@@ -411,10 +411,10 @@ function profitCalc(from,to){
 }
 
 function partnerBalance(pid){
-  const p = http://data.partners.find(x=>x.id===pid) || {};
+  const p = data.partners.find(x=>x.id===pid) || {};
   const since = num(p.lastClosedAt);
   let net = num(p.openingBalance);
-  http://data.partnerEntries.filter(e=>e.partnerId===pid && num(e.createdAt)>since).forEach(e=>{
+  data.partnerEntries.filter(e=>e.partnerId===pid && num(e.createdAt)>since).forEach(e=>{
     const a = num(e.amount);
     if(e.type==='goods') net += a;
     else if(e.type==='service') net -= a;
@@ -434,17 +434,17 @@ function renderAll(){
   const lena = sum(data.ledger.filter(l=>l.type==='lena'), l=>num(l.amount));
   const dena = sum(data.ledger.filter(l=>l.type==='dena'), l=>num(l.amount));
   $('ledgerBalVal').textContent = rs(lena-dena);
-  $('activeRepVal').textContent = http://data.repairs.filter(r=>r.status!=='Delivered').length;
-  $('lowStockVal').textContent = http://data.stock.filter(s=>num(s.qty)<=3).length;
+  $('activeRepVal').textContent = data.repairs.filter(r=>r.status!=='Delivered').length;
+  $('lowStockVal').textContent = data.stock.filter(s=>num(s.qty)<=3).length;
 
-  $('earningsList').innerHTML = http://data.earnings.length ? http://data.earnings.map(i=>
+  $('earningsList').innerHTML = data.earnings.length ? data.earnings.map(i=>
     '<div class="item"><div><strong>'+esc(i.note)+'</strong><div class="meta">'+esc(i.date)+' • '+esc(i.mode||'Cash')+'</div></div>'+
     '<div class="right"><strong>'+rs(i.amount)+'</strong><div class="acts">'+editBtn('earnings',i.id)+delBtn('earnings',i.id)+'</div></div></div>').join('') : empty;
 
   const order = ['Pending','In Progress','Ready','Delivered'];
   const cls = {'Pending':'b1','In Progress':'b2','Ready':'b3','Delivered':'b4'};
-  $('repairsList').innerHTML = http://data.repairs.length ? http://data.repairs.map(r=>{
-    const cur = http://order.includes(r.status) ? http://r.status : 'Pending';
+  $('repairsList').innerHTML = data.repairs.length ? data.repairs.map(r=>{
+    const cur = order.includes(r.status) ? r.status : 'Pending';
     const next = order[(order.indexOf(cur)+1)%order.length];
     return '<div class="item"><div><strong>'+esc(r.name)+' — '+esc(r.device)+'</strong>'+
       '<div class="meta">'+esc(r.warranty||'No Warranty')+' • '+esc(r.phone||'')+(r.deliveredAt?' • Delivered: '+esc(r.deliveredAt):'')+'</div>'+
@@ -455,7 +455,7 @@ function renderAll(){
       editBtn('repairs',r.id)+delBtn('repairs',r.id)+'</div></div></div>';
   }).join('') : empty;
 
-  $('stockList').innerHTML = http://data.stock.length ? http://data.stock.map(s=>{
+  $('stockList').innerHTML = data.stock.length ? data.stock.map(s=>{
     const low = num(s.qty)<=3;
     return '<div class="item"><div><strong>'+esc(s.name)+'</strong> '+(low?'<span class="badge blow">LOW</span>':'')+
       '<div class="meta">'+rs(s.price)+' / unit</div></div>'+
@@ -465,24 +465,24 @@ function renderAll(){
       editBtn('stock',s.id)+delBtn('stock',s.id)+'</div></div></div>';
   }).join('') : empty;
 
-  $('ledgerList').innerHTML = http://data.ledger.length ? http://data.ledger.map(l=>
+  $('ledgerList').innerHTML = data.ledger.length ? data.ledger.map(l=>
     '<div class="item"><div><strong>'+esc(l.name)+'</strong><div class="meta">'+esc(l.note)+' • '+(l.type==='lena'?'Lena':'Dena')+'</div></div>'+
     '<div class="right"><strong style="color:'+(l.type==='lena'?'#16a34a':'#dc2626')+'">'+rs(l.amount)+'</strong>'+
     '<div class="acts"><button class="mini wa" onclick="waLedger(\''+esc(l.id)+'\')">WA</button>'+editBtn('ledger',l.id)+delBtn('ledger',l.id)+'</div></div></div>').join('') : empty;
 
-  $('salesList').innerHTML = http://data.sales.length ? http://data.sales.map(s=>
+  $('salesList').innerHTML = data.sales.length ? data.sales.map(s=>
     '<div class="item"><div><strong>'+esc(s.customer||'Walk-in')+'</strong><div class="meta">'+esc(s.date)+' • '+esc(s.itemsText||'')+' • Paid '+rs(s.paid)+'</div></div>'+
     '<div class="right"><strong>'+rs(s.total)+'</strong><div class="acts">'+editBtn('sales',s.id)+delBtn('sales',s.id)+'</div></div></div>').join('') : empty;
 
-  $('purchasesList').innerHTML = http://data.purchases.length ? http://data.purchases.map(p=>
+  $('purchasesList').innerHTML = data.purchases.length ? data.purchases.map(p=>
     '<div class="item"><div><strong>'+esc(p.supplierName||'')+'</strong><div class="meta">'+esc(p.date)+' • '+esc(p.itemsText||'')+' • Paid '+rs(p.paid)+'</div></div>'+
     '<div class="right"><strong>'+rs(p.total)+'</strong><div class="acts">'+editBtn('purchases',p.id)+delBtn('purchases',p.id)+'</div></div></div>').join('') : empty;
 
-  $('expensesList').innerHTML = http://data.expenses.length ? http://data.expenses.map(e=>
+  $('expensesList').innerHTML = data.expenses.length ? data.expenses.map(e=>
     '<div class="item"><div><strong>'+esc(e.note)+'</strong><div class="meta">'+esc(e.date)+' • '+esc(e.mode||'Cash')+'</div></div>'+
     '<div class="right"><strong style="color:#dc2626">- '+rs(e.amount)+'</strong><div class="acts">'+editBtn('expenses',e.id)+delBtn('expenses',e.id)+'</div></div></div>').join('') : empty;
 
-  $('suppliersList').innerHTML = http://data.suppliers.length ? http://data.suppliers.map(s=>{
+  $('suppliersList').innerHTML = data.suppliers.length ? data.suppliers.map(s=>{
     let p = (s.phone||'').replace(/[^0-9]/g,''); if(p.startsWith('0')) p='92'+p.slice(1);
     return '<div class="item"><div><strong>'+esc(s.name)+'</strong><div class="meta">'+esc(s.phone||'')+' • '+esc(s.market||'')+' • '+esc(s.items||'')+'</div></div>'+
     '<div class="right"><div class="acts">'+
@@ -490,7 +490,7 @@ function renderAll(){
     editBtn('suppliers',s.id)+delBtn('suppliers',s.id)+'</div></div></div>';
   }).join('') : empty;
 
-  $('partnersList').innerHTML = http://data.partners.length ? http://data.partners.map(p=>{
+  $('partnersList').innerHTML = data.partners.length ? data.partners.map(p=>{
     const b = partnerBalance(p.id);
     const label = b>0 ? 'You owe '+rs(b) : b<0 ? 'They owe you '+rs(-b) : 'Settled';
     return '<div class="item"><div><strong>'+esc(p.name)+'</strong><div class="meta">'+esc(p.phone||'')+' • '+label+'</div></div>'+
@@ -504,14 +504,14 @@ function renderAll(){
 const typeLabels = {goods:'Goods taken (you owe)', service:'Repair/service given (they owe)', paid:'You paid partner', received:'You received payment'};
 function renderPartnerDetail(){
   const box = $('partnerDetail');
-  if(!openPartnerId){ http://box.style.display='none'; return; }
-  const p = http://data.partners.find(x=>x.id===openPartnerId);
-  if(!p){ http://box.style.display='none'; openPartnerId=null; return; }
+  if(!openPartnerId){ box.style.display='none'; return; }
+  const p = data.partners.find(x=>x.id===openPartnerId);
+  if(!p){ box.style.display='none'; openPartnerId=null; return; }
   const b = partnerBalance(p.id);
   const since = num(p.lastClosedAt);
-  const entries = http://data.partnerEntries.filter(e=>e.partnerId===p.id && num(e.createdAt)>since);
-  http://box.style.display='block';
-  http://box.innerHTML =
+  const entries = data.partnerEntries.filter(e=>e.partnerId===p.id && num(e.createdAt)>since);
+  box.style.display='block';
+  box.innerHTML =
     '<h3>⇄ '+esc(p.name)+'</h3>'+
     '<p style="font-size:14px;margin-bottom:10px"><strong>'+(b>0?'You owe: '+rs(b):b<0?'They owe you: '+rs(-b):'Settled')+'</strong></p>'+
     '<div class="row2"><div><label>Date</label><input type="date" id="peDate" value="'+todayStr()+'"></div>'+
@@ -521,20 +521,20 @@ function renderPartnerDetail(){
     '<button class="btn btn-p" onclick="addPartnerEntry()">+ Add Transaction</button>'+
     '<button class="btn btn-wa" onclick="waPartner()">📲 Statement WhatsApp</button>'+
     '<button class="btn btn-dark" onclick="closePartner()">✓ Close Account & Carry Forward</button>'+
-    '<div style="margin-top:12px">'+(entries.length ? http://entries.map(e=>
+    '<div style="margin-top:12px">'+(entries.length ? entries.map(e=>
       '<div class="item"><div><strong>'+esc(e.description||'')+'</strong><div class="meta">'+esc(e.date)+' • '+esc(typeLabels[e.type]||e.type)+'</div></div>'+
       '<div class="right"><strong>'+rs(e.amount)+'</strong><div class="acts">'+editBtn('partnerEntries',e.id)+delBtn('partnerEntries',e.id)+'</div></div></div>').join('')
       : '<div class="empty">'+dict[lang].empty+'</div>')+'</div>';
 }
-http://window.openPartner = id => { openPartnerId = id; renderPartnerDetail(); $('partnerDetail').scrollIntoView({behavior:'smooth'}); };
+window.openPartner = id => { openPartnerId = id; renderPartnerDetail(); $('partnerDetail').scrollIntoView({behavior:'smooth'}); };
 
 async function trySave(fn){
   try{ await fn(); return true; }
-  catch(e){ http://console.error(e); alert('❌ Save nahi hua. Internet check karke dobara try karein.'); return false; }
+  catch(e){ console.error(e); alert('❌ Save nahi hua. Internet check karke dobara try karein.'); return false; }
 }
-function saveDoc(col,obj){ return addDoc(collection(db,col), { ...obj, createdAt: http://Date.now() }); }
+function saveDoc(col,obj){ return addDoc(collection(db,col), { ...obj, createdAt: Date.now() }); }
 
-http://window.delItem = async (col,id) => {
+window.delItem = async (col,id) => {
   if(!confirm('Delete this record?')) return;
   await trySave(()=>deleteDoc(doc(db,col,id)));
 };
@@ -551,51 +551,51 @@ const editFields = {
   partners:[['name','Shop Name','text'],['phone','Phone','text']],
   partnerEntries:[['description','Description','text'],['amount','Amount','number'],['date','Date','text']]
 };
-http://window.editItem = async (col,id) => {
+window.editItem = async (col,id) => {
   const rec = data[col].find(x=>x.id===id);
   if(!rec) return;
   const updates = {};
   for(const [key,label,type] of (editFields[col]||[])){
     const v = prompt(label+':', rec[key] ?? '');
     if(v===null) return;
-    updates[key] = type==='number' ? num(v) : http://v.trim();
+    updates[key] = type==='number' ? num(v) : v.trim();
   }
   await trySave(()=>updateDoc(doc(db,col,id),updates));
 };
 
-http://window.addEarning = async () => {
+window.addEarning = async () => {
   const amount = num( $('earnAmount').value);   if(amount<=0) return alert('Sahi amount likhein!');   const ok = await trySave(()=>saveDoc('earnings',{date:$('earnDate').value,amount,note: $('earnNote').value.trim()||'Small Job',mode:$('earnMode').value}));
-  if(ok){ $('earnAmount').value=''; $('earnNote').value=''; } }; http://window.addRepair = async () => {   const name=$('repName').value.trim(), device= $('repDevice').value.trim();   if(!name||!device) return alert('Customer name aur device likhein!');   const ok = await trySave(()=>saveDoc('repairs',{name,phone:$('repPhone').value.trim(),device,bill:num( $('repBill').value),partsCost:num($('repParts').value),warranty:$('repWarranty').value,status:'Pending',date:todayStr(),deliveredAt:''}));
-  if(ok){ $('repName').value=''; $('repPhone').value=''; $('repDevice').value=''; $('repBill').value=''; $('repParts').value=''; } }; http://window.setRepairStatus = async (id,status) => {   const upd = { status };   if(status==='Delivered') http://upd.deliveredAt = todayStr();   if(status==='Pending') http://upd.deliveredAt = '';   await trySave(()=>updateDoc(doc(db,'repairs',id),upd)); }; http://window.addStock = async () => {   const name=$('stkName').value.trim();
+  if(ok){ $('earnAmount').value=''; $('earnNote').value=''; } }; window.addRepair = async () => {   const name=$('repName').value.trim(), device= $('repDevice').value.trim();   if(!name||!device) return alert('Customer name aur device likhein!');   const ok = await trySave(()=>saveDoc('repairs',{name,phone:$('repPhone').value.trim(),device,bill:num( $('repBill').value),partsCost:num($('repParts').value),warranty:$('repWarranty').value,status:'Pending',date:todayStr(),deliveredAt:''}));
+  if(ok){ $('repName').value=''; $('repPhone').value=''; $('repDevice').value=''; $('repBill').value=''; $('repParts').value=''; } }; window.setRepairStatus = async (id,status) => {   const upd = { status };   if(status==='Delivered') upd.deliveredAt = todayStr();   if(status==='Pending') upd.deliveredAt = '';   await trySave(()=>updateDoc(doc(db,'repairs',id),upd)); }; window.addStock = async () => {   const name=$('stkName').value.trim();
   if(!name) return alert('Part ka naam likhein!');
   const ok = await trySave(()=>saveDoc('stock',{name,qty:Math.max(0,Math.floor(num( $('stkQty').value))),price:num($('stkPrice').value)}));
-  if(ok){ $('stkName').value=''; $('stkQty').value=''; $('stkPrice').value=''; } }; http://window.adjStock = async (id,delta) => {   const s=data.stock.find(x=>x.id===id);   if(s && delta<0 && num(s.qty)<=0) return;   await trySave(()=>updateDoc(doc(db,'stock',id),{qty:increment(delta)})); }; http://window.addLedger = async () => {   const name=$('ledName').value.trim(), amount=num( $('ledAmount').value);   if(!name||amount<=0) return alert('Naam aur sahi amount likhein!');   const ok = await trySave(()=>saveDoc('ledger',{name,amount,type:$('ledType').value,note:$('ledNote').value.trim(),date:todayStr()}));
-  if(ok){ $('ledName').value=''; $('ledAmount').value=''; $('ledNote').value=''; } }; http://window.addSale = async () => {   const total=num($('saleTotal').value);
+  if(ok){ $('stkName').value=''; $('stkQty').value=''; $('stkPrice').value=''; } }; window.adjStock = async (id,delta) => {   const s=data.stock.find(x=>x.id===id);   if(s && delta<0 && num(s.qty)<=0) return;   await trySave(()=>updateDoc(doc(db,'stock',id),{qty:increment(delta)})); }; window.addLedger = async () => {   const name=$('ledName').value.trim(), amount=num( $('ledAmount').value);   if(!name||amount<=0) return alert('Naam aur sahi amount likhein!');   const ok = await trySave(()=>saveDoc('ledger',{name,amount,type:$('ledType').value,note:$('ledNote').value.trim(),date:todayStr()}));
+  if(ok){ $('ledName').value=''; $('ledAmount').value=''; $('ledNote').value=''; } }; window.addSale = async () => {   const total=num($('saleTotal').value);
   if(total<=0) return alert('Sahi total likhein!');
   const ok = await trySave(()=>saveDoc('sales',{date: $('saleDate').value,customer:$('saleCustomer').value.trim()||'Walk-in',itemsText: $('saleItems').value.trim(),total,costTotal:num($('saleCost').value),paid:num( $('salePaid').value),mode:$('saleMode').value}));
-  if(ok){ $('saleCustomer').value=''; $('saleItems').value=''; $('saleTotal').value=''; $('saleCost').value=''; $('salePaid').value=''; } }; http://window.addPurchase = async () => {   const total=num($('purTotal').value);
+  if(ok){ $('saleCustomer').value=''; $('saleItems').value=''; $('saleTotal').value=''; $('saleCost').value=''; $('salePaid').value=''; } }; window.addPurchase = async () => {   const total=num($('purTotal').value);
   if(total<=0) return alert('Sahi total likhein!');
   const ok = await trySave(()=>saveDoc('purchases',{date: $('purDate').value,supplierName:$('purSupplier').value.trim(),itemsText: $('purItems').value.trim(),total,paid:num($('purPaid').value)}));
-  if(ok){ $('purSupplier').value=''; $('purItems').value=''; $('purTotal').value=''; $('purPaid').value=''; } }; http://window.addExpense = async () => {   const amount=num($('expAmount').value);
+  if(ok){ $('purSupplier').value=''; $('purItems').value=''; $('purTotal').value=''; $('purPaid').value=''; } }; window.addExpense = async () => {   const amount=num($('expAmount').value);
   if(amount<=0) return alert('Sahi amount likhein!');
   const ok = await trySave(()=>saveDoc('expenses',{date: $('expDate').value,amount,note:$('expNote').value.trim()||'Shop Expense',mode:$('expMode').value}));
-  if(ok){ $('expAmount').value=''; $('expNote').value=''; } }; http://window.addSupplier = async () => {   const name=$('supName').value.trim();
+  if(ok){ $('expAmount').value=''; $('expNote').value=''; } }; window.addSupplier = async () => {   const name=$('supName').value.trim();
   if(!name) return alert('Shop ka naam likhein!');
   const ok = await trySave(()=>saveDoc('suppliers',{name,phone: $('supPhone').value.trim(),market:$('supMarket').value.trim(),items:$('supItems').value.trim()}));
-  if(ok){ $('supName').value=''; $('supPhone').value=''; $('supMarket').value=''; $('supItems').value=''; } }; http://window.addPartner = async () => {   const name=$('parName').value.trim();
+  if(ok){ $('supName').value=''; $('supPhone').value=''; $('supMarket').value=''; $('supItems').value=''; } }; window.addPartner = async () => {   const name=$('parName').value.trim();
   if(!name) return alert('Shop ka naam likhein!');
   const ok = await trySave(()=>saveDoc('partners',{name,phone:$('parPhone').value.trim(),openingBalance:0,lastClosedAt:0}));
-  if(ok){ $('parName').value=''; $('parPhone').value=''; } }; http://window.addPartnerEntry = async () => {   if(!openPartnerId) return;   const amount=num($('peAmount').value);
+  if(ok){ $('parName').value=''; $('parPhone').value=''; } }; window.addPartnerEntry = async () => {   if(!openPartnerId) return;   const amount=num($('peAmount').value);
   if(amount<=0) return alert('Sahi amount likhein!');
   await trySave(()=>saveDoc('partnerEntries',{partnerId:openPartnerId,date: $('peDate').value,type:$('peType').value,description:$('peDesc').value.trim(),amount}));
 };
-http://window.closePartner = async () => {
+window.closePartner = async () => {
   if(!openPartnerId) return;
   const b = partnerBalance(openPartnerId);
   if(!confirm('Dono taraf se hisaab check ho gaya? Balance '+rs(Math.abs(b))+' aage carry forward hoga. Purani entries band ho jayengi.')) return;
   await trySave(()=>updateDoc(doc(db,'partners',openPartnerId),{openingBalance:b,lastClosedAt:Date.now()}));
 };
-http://window.waPartner = () => {
+window.waPartner = () => {
   const p=data.partners.find(x=>x.id===openPartnerId); if(!p) return;
   const b=partnerBalance(p.id);
   const since=num(p.lastClosedAt);
@@ -603,28 +603,28 @@ http://window.waPartner = () => {
     .map(e=>e.date+' | '+(typeLabels[e.type]||e.type)+' | '+(e.description||'')+' | '+rs(e.amount)).join('\n');
   const txt='Friends Electronic — Account Statement\nPartner: '+p.name+'\n'+lines+'\nBalance: '+(b>0?'You owe '+rs(b):b<0?'They owe you '+rs(-b):'Settled');
   let ph=(p.phone||'').replace(/[^0-9]/g,''); if(ph.startsWith('0')) ph='92'+ph.slice(1);
-  http://window.open('https://wa.me/'+(ph.length>=10?ph:'')+'?text='+encodeURIComponent(txt),'_blank');
+  window.open('https://wa.me/'+(ph.length>=10?ph:'')+'?text='+encodeURIComponent(txt),'_blank');
 };
-http://window.waRepair = id => {
+window.waRepair = id => {
   const r=data.repairs.find(x=>x.id===id); if(!r) return;
   let p=(r.phone||'').replace(/[^0-9]/g,''); if(p.startsWith('0')) p='92'+p.slice(1);
   if(p.length<10) return alert('Customer ka phone number sahi nahi hai!');
   const txt='Assalam-o-Alaikum '+r.name+'! Friends Electronic: Aapka '+r.device+' ka status "'+r.status+'" hai. Total Bill: '+rs(r.bill)+'. Warranty: '+r.warranty+'. Shukriya!';
-  http://window.open('https://wa.me/'+p+'?text='+encodeURIComponent(txt),'_blank');
+  window.open('https://wa.me/'+p+'?text='+encodeURIComponent(txt),'_blank');
 };
-http://window.waLedger = id => {
+window.waLedger = id => {
   const l=data.ledger.find(x=>x.id===id); if(!l) return;
   const txt='Assalam-o-Alaikum '+l.name+'! Friends Electronic Ledger Update: '+(l.type==='lena'?'Receivable':'Payable')+' '+rs(l.amount)+(l.note?' ('+l.note+')':'')+'.';
-  http://window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 };
-http://window.sendMonthlyWA = () => {
+window.sendMonthlyWA = () => {
   const now=new Date();
   const from=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-01';
   const pc=profitCalc(from,todayStr());
   const txt='Friends Electronic Monthly Summary:\nQuick Earnings: '+rs(pc.earn)+'\nDelivered Repairs: '+rs(pc.repBill)+'\nSales: '+rs(pc.saleTotal)+'\nExpenses: '+rs(pc.exp)+'\nNet Profit: '+rs(pc.profit);
-  http://window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 };
-http://window.buildReport = () => {
+window.buildReport = () => {
   const from=$('repFrom').value, to=$('repTo').value;
   const pc=profitCalc(from,to);
   $('reportResult').innerHTML =
@@ -638,19 +638,19 @@ http://window.buildReport = () => {
     '<div class="item"><span>Purchases (inventory)</span><strong>'+rs(pc.pur)+'</strong></div>'+
     '<div class="item"><span><strong>Net Profit</strong></span><strong style="color:#065f46">'+rs(pc.profit)+'</strong></div>';
 };
-http://window.exportBackup = () => {
+window.exportBackup = () => {
   const blob=new Blob([JSON.stringify({...data,qr:savedQR},null,2)],{type:'application/json'});
   const a=document.createElement('a');
-  http://a.href=URL.createObjectURL(blob);
-  http://a.download='friends-electronic-backup-'+todayStr()+'.json';
-  http://a.click();
+  a.href=URL.createObjectURL(blob);
+  a.download='friends-electronic-backup-'+todayStr()+'.json';
+  a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
 $('restoreFile').addEventListener('change', async e=>{
-  const file=e.target.files && http://e.target.files[0];
+  const file=e.target.files && e.target.files[0];
   if(!file) return;
   try{
-    const backup=JSON.parse(await http://file.text());
+    const backup=JSON.parse(await file.text());
     if(!confirm('Backup restore kar dein? Matching records update ho jayenge.')) return;
     for(const col of COLS){
       if(!Array.isArray(backup[col])) continue;
@@ -660,40 +660,40 @@ $('restoreFile').addEventListener('change', async e=>{
       }
     }
     alert('✅ Backup restore ho gaya!');
-  }catch(err){ http://console.error(err); alert('❌ Restore nahi hua. File check karein.'); }
-  http://e.target.value='';
+  }catch(err){ console.error(err); alert('❌ Restore nahi hua. File check karein.'); }
+  e.target.value='';
 });
 
 function startListeners(){
   stopListeners();
-  http://COLS.forEach(col=>{
+  COLS.forEach(col=>{
     const q=query(collection(db,col),orderBy('createdAt','desc'));
-    http://unsubs.push(onSnapshot(q,snap=>{
+    unsubs.push(onSnapshot(q,snap=>{
       data[col]=snap.docs.map(d=>({id:d.id,...d.data()}));
       setSync('on','Synced'); renderAll();
-    },err=>{ http://console.error(col,err); setSync('err','Offline'); }));
+    },err=>{ console.error(col,err); setSync('err','Offline'); }));
   });
-  http://unsubs.push(onSnapshot(doc(db,'settings','easypaisa_qr'),snap=>{
-    if(snap.exists()){ savedQR=snap.data(); http://localStorage.setItem('fe_qr',JSON.stringify(savedQR)); renderQR(); }
+  unsubs.push(onSnapshot(doc(db,'settings','easypaisa_qr'),snap=>{
+    if(snap.exists()){ savedQR=snap.data(); localStorage.setItem('fe_qr',JSON.stringify(savedQR)); renderQR(); }
   },err=>console.error(err)));
 }
-function stopListeners(){ http://unsubs.forEach(u=>{try{u();}catch(e){}}); unsubs=[]; }
+function stopListeners(){ unsubs.forEach(u=>{try{u();}catch(e){}}); unsubs=[]; }
 
-http://window.doLogin = async () => {
+window.doLogin = async () => {
   const email= $('loginEmail').value.trim(), pass=$('loginPass').value;
   const errBox= $('loginError'), btn=$('loginBtn');
-  http://errBox.style.display='none';
-  if(!email||!pass){ http://errBox.textContent='Email aur password dono likhein.'; http://errBox.style.display='block'; return; }
-  http://btn.disabled=true; http://btn.textContent='Login ho raha hai...';
+  errBox.style.display='none';
+  if(!email||!pass){ errBox.textContent='Email aur password dono likhein.'; errBox.style.display='block'; return; }
+  btn.disabled=true; btn.textContent='Login ho raha hai...';
   try{ await signInWithEmailAndPassword(auth,email,pass); }
   catch(e){
-    http://console.error(e);
-    http://errBox.textContent = http://e.code==='auth/network-request-failed' ? 'Internet nahi chal raha. Dobara try karein.' : 'Email ya password ghalat hai.';
-    http://errBox.style.display='block';
-  } finally { http://btn.disabled=false; http://btn.textContent='🔐 Login'; }
+    console.error(e);
+    errBox.textContent = e.code==='auth/network-request-failed' ? 'Internet nahi chal raha. Dobara try karein.' : 'Email ya password ghalat hai.';
+    errBox.style.display='block';
+  } finally { btn.disabled=false; btn.textContent='🔐 Login'; }
 };
-$('loginPass').addEventListener('keydown',e=>{ if(e.key==='Enter') http://window.doLogin(); });
-http://window.doLogout = async () => { if(confirm('Logout kar dein?')){ try{ await signOut(auth); }catch(e){ http://console.error(e); } } };
+$('loginPass').addEventListener('keydown',e=>{ if(e.key==='Enter') window.doLogin(); });
+window.doLogout = async () => { if(confirm('Logout kar dein?')){ try{ await signOut(auth); }catch(e){ console.error(e); } } };
 
 onAuthStateChanged(auth,user=>{
   if(user){
@@ -703,7 +703,7 @@ onAuthStateChanged(auth,user=>{
     startListeners();
   } else {
     stopListeners();
-    http://COLS.forEach(c=>data[c]=[]);
+    COLS.forEach(c=>data[c]=[]);
     openPartnerId=null;
     renderAll();
     setSync('err','Login');
